@@ -1,0 +1,647 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Catalog — VA Product Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="130e27ef104827e9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'oxford-navy': '#0A1128',
+        'penn-blue': '#001F54',
+        'indigo-dye': '#034078',
+        'baby-powder': '#FFFFFC',
+        'primary': '#034078',
+        'on-primary': '#FFFFFC',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#001C3A',
+        'secondary': '#001F54',
+        'on-secondary': '#FFFFFC',
+        'secondary-container': '#DAE2FF',
+        'on-secondary-container': '#001946',
+        'surface': '#FFFFFC',
+        'on-surface': '#0A1128',
+        'surface-container-low': '#F7F9FE',
+        'surface-container': '#EDF1FC',
+        'surface-container-high': '#DFE2ED',
+        'on-surface-variant': '#575D78',
+        'sidebar': '#0A1128',
+        'on-sidebar': '#FFFFFC',
+        'sidebar-active': '#001F54',
+        'sidebar-muted': '#A4AAC8',
+        'outline': '#C2C6D1',
+        'outline-variant': '#DFE2ED',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<script bis_use="true" type="text/javascript" charset="utf-8" nonce data-dynamic-id="b0be14c3-e1b7-44c1-8a3e-dcc93b4435dd" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/200.js"></script></head>
+<body class="bg-surface text-on-surface font-body antialiased" __processed_9afc6f8f-1cf0-4d61-a787-f9b5042ede2c__="true" bis_status="ok" bis_frame_id="452">
+  <div class="min-h-screen flex bg-surface">
+    <!-- Persistent Sidebar (identical shell to Dashboard) -->
+    <aside id="app-sidebar" class="w-64 shrink-0 min-h-screen bg-sidebar text-on-sidebar flex flex-col border-r border-penn-blue">
+      <div data-sidebar-header class="h-16 px-5 flex items-center gap-3 border-b border-penn-blue">
+        <div data-sidebar-brand class="w-9 h-9 rounded bg-primary flex items-center justify-center text-on-primary shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deployed_code</span>
+        </div>
+        <div data-sidebar-brand class="flex flex-col min-w-0">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar leading-tight">VA Product Hub</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-sidebar-muted">PIM &amp; Media v1.0</span>
+        </div>
+        <button type="button" id="sidebar-toggle" onclick="toggleSidebar()" aria-label="Thu gọn hoặc mở rộng thanh điều hướng" aria-expanded="true" title="Đóng / Mở thanh điều hướng" class="ml-auto inline-flex items-center justify-center w-8 h-8 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar transition-colors duration-state-change shrink-0">
+          <span id="sidebar-toggle-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_open</span>
+        </button>
+      </div>
+
+      <nav aria-label="Điều hướng chính" class="flex-1 px-3 py-4 flex flex-col gap-5 overflow-y-auto">
+        <!-- Workspace -->
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="px-3 pb-1 font-label text-label-sm text-sidebar-muted uppercase tracking-wider">Workspace</span>
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Tổng quan</span>
+          </a>
+          <a href="#recent-activities" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Hoạt động gần đây</span>
+          </a>
+        </div>
+
+        <!-- Product Management -->
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="px-3 pb-1 font-label text-label-sm text-sidebar-muted uppercase tracking-wider">Product Management</span>
+          <a href="../product-catalog/ProductCatalog.html" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-sidebar-active text-on-sidebar">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Danh mục sản phẩm</span>
+          </a>
+          <a href="#categories" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">category</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Danh mục</span>
+          </a>
+          <a href="#variants" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">style</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Biến thể</span>
+          </a>
+          <a href="#collections" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">collections_bookmark</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Bộ sưu tập</span>
+          </a>
+          <a href="#attributes" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tune</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Thuộc tính</span>
+          </a>
+        </div>
+
+        <!-- Media Management -->
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="px-3 pb-1 font-label text-label-sm text-sidebar-muted uppercase tracking-wider">Media Management</span>
+          <a href="../media-library/MediaLibrary.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">perm_media</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Thư viện Media</span>
+          </a>
+          <a href="#folders" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">folder</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Thư mục</span>
+          </a>
+          <a href="#tags" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sell</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Nhãn &amp; Metadata</span>
+          </a>
+        </div>
+
+        <!-- Data Management -->
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="px-3 pb-1 font-label text-label-sm text-sidebar-muted uppercase tracking-wider">Data Management</span>
+          <a href="../import-export/ImportExport.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">swap_horiz</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Nhập / Xuất</span>
+          </a>
+          <a href="#data-quality" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Chất lượng dữ liệu</span>
+          </a>
+        </div>
+
+        <!-- System -->
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="px-3 pb-1 font-label text-label-sm text-sidebar-muted uppercase tracking-wider">System</span>
+          <a href="../settings/Settings.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Cài đặt</span>
+          </a>
+          <a href="../user-management/UserManagement.html" class="flex items-center gap-3 px-3 py-2 rounded text-sidebar-muted hover:bg-sidebar-active/60 hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Quản lý người dùng</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 min-w-0 flex flex-col bg-surface-container-low">
+      <!-- Global Header (identical shell) -->
+      <header class="h-16 shrink-0 bg-surface border-b border-outline-variant px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex-1 max-w-md relative">
+          <span class="material-symbols-outlined text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 text-title-lg" aria-hidden="true">search</span>
+          <input type="search" aria-label="Tìm kiếm toàn hệ thống" placeholder="Tìm sản phẩm, mã SKU, media, dự án decor..." class="w-full pl-10 pr-4 py-2 rounded bg-surface-container-low border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-4 py-2 rounded hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Thêm sản phẩm</span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 bg-surface text-primary border border-outline px-4 py-2 rounded hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_upload</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Tải lên Media</span>
+          </button>
+
+          <!-- COMPONENT: button-icon -->
+          <div class="relative">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Thông báo mới" class="inline-flex items-center justify-center w-10 h-10 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            </button>
+            <!-- COMPONENT: badge-dot -->
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Có thông báo mới" class="absolute top-2 right-2 inline-block w-2 h-2 rounded-full bg-primary"></span>
+          </div>
+
+          <div class="flex items-center gap-2.5 pl-2 border-l border-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCu2TrFQDwwvT8yk85OCFFCZ7G3_pDqazQXRW_TK2liaTbq_fv_LelEITyTAUFaSdR1eRAF0DFN-2BI9kPMvqQ1ye6xEJZRYca_Ar-OUkwcxUuQtVWLE-6i7v48M2f1Jx3jn9uEfLnc3fLCU9EJ_OaSNdRXQSBPgjyGrSUCTVlMilHAc5sIEdlOztlF4TTsNQF4sglTq3nWbIQKK0jAwT4ssmrmWEdn5XuPmov59MSPdiHWGB53RMo75F980wpVmw" alt="Minh Anh" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-stitch-original-src="541af1b88a39ac0f===../../images/avatar_product_manager.jpg">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Minh Anh</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Product Manager</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Product Catalog Content (Section 7.3) -->
+      <main class="flex-1 p-6 flex flex-col gap-5 max-w-7xl w-full mx-auto">
+        <!-- Title & View Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Danh mục sản phẩm</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Quản lý SKU, thông số kỹ thuật, giá thành và trạng thái vòng đời </p>
+          </div>
+
+          <!-- COMPONENT: tabs-with-icon -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+            <div role="tablist" aria-label="Chế độ hiển thị" class="inline-flex items-center gap-1 p-1 rounded bg-surface border border-outline-variant">
+              <button role="tab" id="tab-table" aria-selected="true" aria-controls="panel-table" tabindex="0" onclick="switchCatalogView(&#39;table&#39;)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">table_rows</span>
+                <span data-design-text-token="label-md">Table</span>
+              </button>
+              <button role="tab" id="tab-gallery" aria-selected="false" aria-controls="panel-gallery" tabindex="-1" onclick="switchCatalogView(&#39;gallery&#39;)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">grid_view</span>
+                <span data-design-text-token="label-md">Gallery</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter & Search Toolbar + Bulk Actions -->
+        <section aria-label="Bộ lọc và thao tác hàng loạt" class="bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-3 flex-1">
+              <div class="relative w-64">
+                <span class="material-symbols-outlined text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 text-title-md" aria-hidden="true">filter_list</span>
+                <input type="text" aria-label="Lọc theo tên hoặc SKU" placeholder="Lọc tên, SKU, chất liệu..." class="w-full pl-9 pr-3 py-1.5 rounded border border-outline-variant bg-surface-container-low text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <select aria-label="Danh mục" class="py-1.5 pl-3 pr-8 rounded border border-outline-variant bg-surface text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option>Tất cả danh mục</option>
+                <option>Đèn Decor</option>
+                <option>Gốm sứ nghệ thuật</option>
+                <option>Nội thất gỗ</option>
+                <option>Mây tre đan</option>
+              </select>
+
+              <select aria-label="Trạng thái vòng đời" class="py-1.5 pl-3 pr-8 rounded border border-outline-variant bg-surface text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option>Tất cả trạng thái</option>
+                <option>Sẵn sàng kinh doanh</option>
+                <option>Thiếu hình ảnh thực tế</option>
+                <option>Thiếu thông tin sản phẩm</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Sắp xếp:</span>
+              <select aria-label="Sắp xếp" class="py-1.5 pl-3 pr-8 rounded border border-outline-variant bg-surface text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option>Cập nhật mới nhất</option>
+                <option>Giá bán: Cao đến thấp</option>
+                <option>Hoàn thiện dữ liệu</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Bulk Selection Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-outline-variant">
+            <div class="flex items-center gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">Đã chọn 2 sản phẩm</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">trong tổng số 1,284 SKU</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-outline text-on-surface hover:bg-surface-container font-label text-label-md">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">playlist_add</span>
+                <span data-design-text-token="label-md">Thêm vào dự án</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-outline text-on-surface hover:bg-surface-container font-label text-label-md">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">download</span>
+                <span data-design-text-token="label-md">Xuất Excel</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Table View Panel -->
+        <div role="tabpanel" id="panel-table" aria-labelledby="tab-table" tabindex="0">
+          <!-- COMPONENT: table-selectable -->
+          <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="w-full overflow-x-auto bg-surface border border-outline-variant rounded-md">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="w-10 px-4 py-3">
+                    <input type="checkbox" aria-label="Chọn tất cả sản phẩm" class="rounded-sm border-outline text-primary focus:ring-primary">
+                  </th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant" aria-sort="none">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Sản phẩm</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Mã SKU</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Chất liệu &amp; Kích thước</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Giá bán</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Trạng thái</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Hoàn thiện</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr aria-selected="true" class="bg-primary-container/40 hover:bg-primary-container/70 transition-colors duration-state-change">
+                  <td class="px-4 py-3">
+                    <input type="checkbox" checked aria-label="Chọn Đèn thả mây tre đan" class="rounded-sm border-outline text-primary focus:ring-primary">
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEL_Z7vmLqQw6YEmo6yonWQWa-Jl6LiC0CndWIHPnHNSHr5C1t-2MWUGBig6W8DGHajBVNO8PpXyMPNoqiHXd4jkmSQcPhqi_k5BOodzR-0o_3PhGWI3GGaH0llizmqZq4tZZteU7thDZryNTY8ExtGdw5VP0IZjY57feqNz3ZJNzu3dD07UZvwWTHsGbvXPawu1MY6JvEAvfo1Ws4qmWEMVjzm6iuOAj6qFGm6Eg4SM-NK6uK9NtbxoCGzr4" alt="Đèn thả mây tre đan" class="w-11 h-11 rounded object-cover border border-outline-variant shrink-0" data-stitch-original-src="0967d9f6f91ca76c===../../images/rattan_pendant_lamp.jpg">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Đèn thả mây tre đan chao tròn</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Đèn Decor • 3D GLB đã gắn</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 text-on-surface whitespace-nowrap">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">VA-LGT-0042</span>
+                  </td>
+                  <td class="px-4 py-3 text-on-surface-variant">
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Mây tự nhiên • Ø45 × 38 cm</span>
+                  </td>
+                  <td class="px-4 py-3 text-on-surface whitespace-nowrap">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">1,850,000 ₫</span>
+                  </td>
+                  <td class="px-4 py-3 min-w-48">
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-700 text-white whitespace-nowrap">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Sẵn sàng kinh doanh</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-3 text-on-surface">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">100%</span>
+                  </td>
+                </tr>
+
+                <tr aria-selected="true" class="bg-primary-container/40 hover:bg-primary-container/70 transition-colors duration-state-change">
+                  <td class="px-4 py-3">
+                    <input type="checkbox" checked aria-label="Chọn Bình gốm men rạn" class="rounded-sm border-outline text-primary focus:ring-primary">
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnmHB7HlMq4fGfXYEJpTNbrk2x1QWJpMEpK-ukoPCYf8nkU6ngfCx9AlfDZMuAFW5gQmfhmtxckVnafMR3ewOTL5SWm737Ty-RJOOCtU7PJLafaxmfiwLUQKfc6WYZoxKjtUrOOdbVncAZ1W5QYDv_WAJ55Q0BrTPynEnr8mIwVg-0kh4y8ZzRgADC-YtdVvCTuCrWjJadmn7mSM_PeCotI7xrmfBF2yTDKMXcQrg9L6q3igSpx4Q2xOGaLGYC" alt="Bình gốm men rạn" class="w-11 h-11 rounded object-cover border border-outline-variant shrink-0" data-stitch-original-src="57a24c9e7d02e339===../../images/ceramic_vase_crackle.jpg">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Bình gốm men rạn cổ Bát Tràng</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Gốm sứ • Thiếu ảnh thực tế bên ngoài</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 text-on-surface whitespace-nowrap">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">VA-CER-0192</span>
+                  </td>
+                  <td class="px-4 py-3 text-on-surface-variant">
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Gốm men rạn • Ø18 × 32 cm</span>
+                  </td>
+                  <td class="px-4 py-3 text-on-surface whitespace-nowrap">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">1,240,000 ₫</span>
+                  </td>
+                  <td class="px-4 py-3 min-w-48">
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" title="Thiếu hình ảnh thực tế bên ngoài" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-700 text-white whitespace-nowrap">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">warning</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Thiếu hình ảnh thực tế</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-3 text-on-surface">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">92%</span>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3">
+                    <input type="checkbox" aria-label="Chọn Ghế thư giãn gỗ tần bì" class="rounded-sm border-outline text-primary focus:ring-primary">
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD56730-Y1djQxi1KuE4GIkiEAY_3Mc6QwitjoUxx8HZ8W7Uo2Nwgp5-50fW1OtSR5L6RIFClQsybtSZ9HBCy5mrexQdD292PSYqgZDQksj1TZaUqePaZSsrZl6oDS5cNFx15fyDTxCd9QjIYMS04ioSuqDDD_kLmzbnZNE-f-iYT8JPomWxnc2yyTle0YonCICEpWwTPb3IVmo28sFozvm2X-h3KuH-ZrYx2uhc6Jb5FBwcIRYV3C9oqJv-FvsPQ" alt="Ghế thư giãn gỗ tần bì" class="w-11 h-11 rounded object-cover border border-outline-variant shrink-0" data-stitch-original-src="d29302562af5231e===../../images/ash_wood_lounge_chair.jpg">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Ghế thư giãn gỗ tần bì đệm linen</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Nội thất gỗ • 2 biến thể màu</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 text-on-surface whitespace-nowrap">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">VA-FUR-0087</span>
+                  </td>
+                  <td class="px-4 py-3 text-on-surface-variant">
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Gỗ tần bì • 68 × 74 × 78 cm</span>
+                  </td>
+                  <td class="px-4 py-3 text-on-surface whitespace-nowrap">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">5,400,000 ₫</span>
+                  </td>
+                  <td class="px-4 py-3 min-w-48">
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-700 text-white whitespace-nowrap">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Sẵn sàng kinh doanh</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-3 text-on-surface">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">100%</span>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3">
+                    <input type="checkbox" aria-label="Chọn Đèn bàn đồng chao thủy tinh" class="rounded-sm border-outline text-primary focus:ring-primary">
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAm9Xj7eTomIJBwXBJ3dgbXPG5bhhizkR9w6CETYpXgolgWfTfOizOk2pE4NDKedJfFOcWMmLcpSwz62Ii2KMCKWIwifinkFj2k5MbfALZc3m-jJgwP66miTQ1Zw68-rn4seGlqDr0e2CTVmVwBXx56z4GTRRn_ju-Ncd8UqlrlaBxJvEv3HKbCbVzry1HLk0ufIFFWkiVY1gTbK8OXgXYxrToa4GK0pmp_Pawt3IHJyGuFYoXuFbaeO_4" alt="Đèn bàn đồng chao thủy tinh" class="w-11 h-11 rounded object-cover border border-outline-variant shrink-0" data-stitch-original-src="4f76a6f01bcb8ac3===../../images/brass_table_lamp.jpg">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Đèn bàn đồng xước chao mờ</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Đèn Decor • Đang chờ mẫu</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 text-on-surface whitespace-nowrap">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">VA-LGT-0115</span>
+                  </td>
+                  <td class="px-4 py-3 text-on-surface-variant">
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Đồng thau • Ø26 × 41 cm</span>
+                  </td>
+                  <td class="px-4 py-3 text-on-surface whitespace-nowrap">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">2,950,000 ₫</span>
+                  </td>
+                  <td class="px-4 py-3 min-w-48">
+                    <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-error text-on-error whitespace-nowrap">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">error</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Thiếu thông tin sản phẩm</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-3 text-on-surface">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">68%</span>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3">
+                    <input type="checkbox" aria-label="Chọn Khay tre đan thủ công" class="rounded-sm border-outline text-primary focus:ring-primary">
+                  </td>
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrClLsrAsBKk9qykt_rNHgJecpvd5lMz1fNDw0pNVxyUI5Wl6R31JUXTWqcoOnSlR9GU4hbEwuddYUZadcvJuiPEmetW8CSyFJ6YbNE7ek_bW7up3Nyw1w-fZoEaQneo2KKXiPBtzGJHoKOYUFMB4rF8XkQ1mt5ES8R7KPnMFbpd0hG0MlIIaRMZ93whUj4OqARGcEEXjGVFPYLHmhxzSo8SVudDe0glxkrmmAbCQT1rSKFeta9pN8lKbK5Dz4M" alt="Khay tre đan thủ công" class="w-11 h-11 rounded object-cover border border-outline-variant shrink-0" data-stitch-original-src="ed76c37b3dcf5ddb===../../images/bamboo_serving_tray.jpg">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Khay tre đan tròn tay cầm</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Mây tre đan • 3D GLB đã gắn</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 text-on-surface whitespace-nowrap">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">VA-RAT-0304</span>
+                  </td>
+                  <td class="px-4 py-3 text-on-surface-variant">
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Tre tự nhiên • Ø35 × 6 cm</span>
+                  </td>
+                  <td class="px-4 py-3 text-on-surface whitespace-nowrap">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">420,000 ₫</span>
+                  </td>
+                  <td class="px-4 py-3 min-w-48">
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-700 text-white whitespace-nowrap">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Sẵn sàng kinh doanh</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-3 text-on-surface">
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">100%</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Pagination Footer -->
+            <div class="px-4 py-3 bg-surface-container-low border-t border-outline-variant flex items-center justify-between gap-4">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Hiển thị 1–5 trên 1,284 sản phẩm</span>
+              <div class="flex items-center gap-1">
+                <button type="button" class="px-3 py-1 rounded border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container font-label text-label-md">Trước</button>
+                <button type="button" class="px-3 py-1 rounded bg-primary text-on-primary font-mono text-mono-sm tabular-nums">1</button>
+                <button type="button" class="px-3 py-1 rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container font-mono text-mono-sm tabular-nums">2</button>
+                <button type="button" class="px-3 py-1 rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container font-mono text-mono-sm tabular-nums">3</button>
+                <button type="button" class="px-3 py-1 rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container font-label text-label-md">Sau</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery View Panel (hidden by default) -->
+        <div role="tabpanel" id="panel-gallery" aria-labelledby="tab-gallery" tabindex="0" hidden>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+            <!-- COMPONENT: card-interactive -->
+            <a href="#detail-1" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-3 hover:border-primary transition-colors duration-state-change h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEL_Z7vmLqQw6YEmo6yonWQWa-Jl6LiC0CndWIHPnHNSHr5C1t-2MWUGBig6W8DGHajBVNO8PpXyMPNoqiHXd4jkmSQcPhqi_k5BOodzR-0o_3PhGWI3GGaH0llizmqZq4tZZteU7thDZryNTY8ExtGdw5VP0IZjY57feqNz3ZJNzu3dD07UZvwWTHsGbvXPawu1MY6JvEAvfo1Ws4qmWEMVjzm6iuOAj6qFGm6Eg4SM-NK6uK9NtbxoCGzr4" alt="Đèn thả mây tre đan" class="w-full h-44 object-cover rounded border border-outline-variant" data-stitch-original-src="0967d9f6f91ca76c===../../images/rattan_pendant_lamp.jpg">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">VA-LGT-0042</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Đèn thả mây tre đan chao tròn</h3>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">1,850,000 ₫</span>
+              </div>
+            </a>
+
+            <a href="#detail-2" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-3 hover:border-primary transition-colors duration-state-change h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnmHB7HlMq4fGfXYEJpTNbrk2x1QWJpMEpK-ukoPCYf8nkU6ngfCx9AlfDZMuAFW5gQmfhmtxckVnafMR3ewOTL5SWm737Ty-RJOOCtU7PJLafaxmfiwLUQKfc6WYZoxKjtUrOOdbVncAZ1W5QYDv_WAJ55Q0BrTPynEnr8mIwVg-0kh4y8ZzRgADC-YtdVvCTuCrWjJadmn7mSM_PeCotI7xrmfBF2yTDKMXcQrg9L6q3igSpx4Q2xOGaLGYC" alt="Bình gốm men rạn" class="w-full h-44 object-cover rounded border border-outline-variant" data-stitch-original-src="57a24c9e7d02e339===../../images/ceramic_vase_crackle.jpg">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">VA-CER-0192</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Bình gốm men rạn cổ Bát Tràng</h3>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">1,240,000 ₫</span>
+              </div>
+            </a>
+
+            <a href="#detail-3" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-3 hover:border-primary transition-colors duration-state-change h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD56730-Y1djQxi1KuE4GIkiEAY_3Mc6QwitjoUxx8HZ8W7Uo2Nwgp5-50fW1OtSR5L6RIFClQsybtSZ9HBCy5mrexQdD292PSYqgZDQksj1TZaUqePaZSsrZl6oDS5cNFx15fyDTxCd9QjIYMS04ioSuqDDD_kLmzbnZNE-f-iYT8JPomWxnc2yyTle0YonCICEpWwTPb3IVmo28sFozvm2X-h3KuH-ZrYx2uhc6Jb5FBwcIRYV3C9oqJv-FvsPQ" alt="Ghế thư giãn gỗ tần bì" class="w-full h-44 object-cover rounded border border-outline-variant" data-stitch-original-src="d29302562af5231e===../../images/ash_wood_lounge_chair.jpg">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">VA-FUR-0087</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ghế thư giãn gỗ tần bì đệm linen</h3>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">5,400,000 ₫</span>
+              </div>
+            </a>
+
+            <a href="#detail-4" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-3 hover:border-primary transition-colors duration-state-change h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAm9Xj7eTomIJBwXBJ3dgbXPG5bhhizkR9w6CETYpXgolgWfTfOizOk2pE4NDKedJfFOcWMmLcpSwz62Ii2KMCKWIwifinkFj2k5MbfALZc3m-jJgwP66miTQ1Zw68-rn4seGlqDr0e2CTVmVwBXx56z4GTRRn_ju-Ncd8UqlrlaBxJvEv3HKbCbVzry1HLk0ufIFFWkiVY1gTbK8OXgXYxrToa4GK0pmp_Pawt3IHJyGuFYoXuFbaeO_4" alt="Đèn bàn đồng chao thủy tinh" class="w-full h-44 object-cover rounded border border-outline-variant" data-stitch-original-src="4f76a6f01bcb8ac3===../../images/brass_table_lamp.jpg">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">VA-LGT-0115</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Đèn bàn đồng xước chao mờ</h3>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">2,950,000 ₫</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function switchCatalogView(view) {
+      const tableTab = document.getElementById('tab-table');
+      const galleryTab = document.getElementById('tab-gallery');
+      const tablePanel = document.getElementById('panel-table');
+      const galleryPanel = document.getElementById('panel-gallery');
+
+      if (view === 'table') {
+        tableTab.setAttribute('aria-selected', 'true');
+        tableTab.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md';
+        galleryTab.setAttribute('aria-selected', 'false');
+        galleryTab.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md';
+        tablePanel.removeAttribute('hidden');
+        galleryPanel.setAttribute('hidden', '');
+      } else {
+        galleryTab.setAttribute('aria-selected', 'true');
+        galleryTab.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md';
+        tableTab.setAttribute('aria-selected', 'false');
+        tableTab.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md';
+        galleryPanel.removeAttribute('hidden');
+        tablePanel.setAttribute('hidden', '');
+      }
+    }
+  </script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe>
+  <script>
+    function toggleSidebar() {
+      const aside = document.getElementById("app-sidebar");
+      const icon = document.getElementById("sidebar-toggle-icon");
+      const btn = document.getElementById("sidebar-toggle");
+      if (!aside) return;
+      const collapsed = aside.classList.toggle("w-20");
+      aside.classList.toggle("w-64", !collapsed);
+      const header = aside.querySelector("[data-sidebar-header]");
+      if (header) {
+        header.classList.toggle("px-5", !collapsed);
+        header.classList.toggle("px-3", collapsed);
+        header.classList.toggle("justify-center", collapsed);
+      }
+      aside.querySelectorAll("[data-sidebar-brand]").forEach(el => el.classList.toggle("hidden", collapsed));
+      aside.querySelectorAll("nav > div > span").forEach(el => el.classList.toggle("hidden", collapsed));
+      aside.querySelectorAll("nav a").forEach(a => {
+        a.classList.toggle("justify-center", collapsed);
+        const spans = a.querySelectorAll("span");
+        if (spans.length > 1) spans[1].classList.toggle("hidden", collapsed);
+      });
+      if (btn) {
+        btn.classList.toggle("ml-auto", !collapsed);
+        btn.setAttribute("aria-expanded", String(!collapsed));
+      }
+      if (icon) icon.textContent = collapsed ? "menu" : "menu_open";
+    }
+  </script>
+</body></html>

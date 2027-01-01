@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-oxford-navy: #0a1128;
+  --color-penn-blue: #001f54;
+  --color-indigo-dye: #034078;
+  --color-baby-powder: #fffffc;
+
+  --color-primary: #034078;
+  --color-on-primary: #fffffc;
+  --color-primary-container: #ebf1ff;
+  --color-on-primary-container: #001c3a;
+
+  --color-secondary: #001f54;
+  --color-on-secondary: #fffffc;
+  --color-secondary-container: #dae2ff;
+  --color-on-secondary-container: #001946;
+
+  --color-surface: #fffffc;
+  --color-on-surface: #0a1128;
+  --color-surface-container-low: #f7f9fe;
+  --color-surface-container: #edf1fc;
+  --color-surface-container-high: #dfe2ed;
+  --color-on-surface-variant: #575d78;
+
+  --color-sidebar: #0a1128;
+  --color-on-sidebar: #fffffc;
+  --color-sidebar-active: #001f54;
+  --color-sidebar-muted: #a4aac8;
+
+  --color-outline: #c2c6d1;
+  --color-outline-variant: #dfe2ed;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffedea;
+  --color-on-error-container: #410002;
+
+  --font-display: "Red Hat Display", system-ui, sans-serif;
+  --font-headline: "Red Hat Display", system-ui, sans-serif;
+  --font-title: "Commissioner", system-ui, sans-serif;
+  --font-body: "Commissioner", system-ui, sans-serif;
+  --font-label: "Commissioner", system-ui, sans-serif;
+  --font-mono: "Reddit Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: #f7f9fe;
+    color: #0a1128;
+    font-family: "Commissioner", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+    transition:
+      background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 140ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  button:not(:disabled):active {
+    transform: scale(0.985);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #034078;
+    outline-offset: 2px;
+  }
+
+  /* Subtle, unobtrusive scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #c2c6d1 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #c2c6d1;
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #8f96ad;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth GPU-composited skeleton shimmer (transform-only, zero repaints) */
+@keyframes va-shimmer {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #edf1fc;
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  transform: translate3d(-100%, 0, 0);
+  animation: va-shimmer 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+/* Crisp GPU-composited page transition without JS animation overhead */
+@keyframes va-page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-enter {
+  animation: va-page-enter 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Smooth long-list paint containment */
+.cv-auto-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 60px;
+}
+
+.cv-auto-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 280px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    transition-duration: 1ms !important;
+  }
+
+  button:not(:disabled):active {
+    transform: none;
+  }
+
+  .skeleton-shimmer::after {
+    animation: none;
+    display: none;
+  }
+
+  .page-enter {
+    animation: none;
+  }
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+}
