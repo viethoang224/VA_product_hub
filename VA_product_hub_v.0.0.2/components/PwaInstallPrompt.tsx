@@ -174,23 +174,23 @@ export function PwaInstallPrompt() {
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.18 }}
             role="region"
-            aria-label="Cài đặt ứng dụng VA Product Hub"
+            aria-label="Cài đặt ứng dụng Van Anh Interior & Design"
             className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] sm:inset-x-auto sm:left-5 sm:bottom-5 z-40 sm:w-[360px] bg-sidebar text-white border border-white/15 rounded-lg shadow-xl p-3.5 flex items-center gap-3 print:hidden"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/icons/icon-192.png"
-              alt="VA Hub"
+              alt="Van Anh Interior & Design"
               className="w-10 h-10 rounded-lg shrink-0 border border-white/15"
             />
             <div className="min-w-0 flex-1">
               <div className="text-[13px] font-display font-bold leading-tight truncate">
-                Cài đặt VA Product Hub
+                Cài đặt Van Anh App
               </div>
               <p className="text-[11px] text-sidebar-muted leading-snug mt-0.5 line-clamp-2">
                 {isIos
-                  ? 'Thêm vào màn hình chính iPhone để mở toàn màn hình như app.'
-                  : 'Thêm vào màn hình chính để mở nhanh 1 chạm như ứng dụng.'}
+                  ? 'Thêm Van Anh vào màn hình chính iPhone để mở toàn màn hình như app.'
+                  : 'Thêm Van Anh vào màn hình chính để mở nhanh 1 chạm như ứng dụng.'}
               </p>
             </div>
             <div className="flex items-center gap-1 shrink-0">
@@ -239,12 +239,12 @@ export function PwaInstallPrompt() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/icons/icon-192.png"
-                    alt="VA Hub"
+                    alt="Van Anh Interior & Design"
                     className="w-8 h-8 rounded-md shrink-0"
                   />
                   <div className="min-w-0">
                     <h3 className="font-display font-bold text-[15px] text-on-surface truncate">
-                      Thêm vào Màn hình chính
+                      Thêm Van Anh vào Màn hình chính
                     </h3>
                     <p className="text-[11px] text-on-surface-variant truncate">
                       Sử dụng toàn màn hình như ứng dụng điện thoại
@@ -321,7 +321,7 @@ export function PwaInstallPrompt() {
                           <Download className="w-4 h-4 text-primary shrink-0" />
                         </div>
                         <p className="text-[12px] text-on-surface-variant">
-                          Xác nhận <strong>Cài đặt</strong> — biểu tượng <strong>VA Hub</strong> sẽ xuất hiện ngay trên màn hình chính điện thoại.
+                          Xác nhận <strong>Cài đặt</strong> — biểu tượng <strong>Van Anh</strong> sẽ xuất hiện ngay trên màn hình chính điện thoại.
                         </p>
                       </div>
                     </div>

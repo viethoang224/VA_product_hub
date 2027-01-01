@@ -25,7 +25,6 @@ import {
   ChevronRight,
   Menu,
   X,
-  Box,
   CheckCheck,
   Camera,
   QrCode,
@@ -225,15 +224,20 @@ const SidebarContent = memo(function SidebarContent({
           onClick={onCloseMobile}
           className="flex items-center gap-3 min-w-0"
         >
-          <div className="w-9 h-9 rounded-md bg-primary flex items-center justify-center shrink-0">
-            <Box className="w-5 h-5 text-white" />
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/icons/va-mark.png"
+            alt="Van Anh Interior & Design"
+            className="w-9 h-9 rounded-lg object-cover shrink-0 border border-white/15 shadow-xs"
+          />
           {expanded && (
             <div className="min-w-0 leading-tight">
               <div className="font-display font-bold text-[15px] tracking-tight truncate text-white">
-                VA Product Hub
+                Van Anh
               </div>
-              <div className="text-[11px] text-sidebar-muted font-mono">PIM & Media v1.0</div>
+              <div className="text-[10px] text-sidebar-muted tracking-[0.08em] uppercase truncate">
+                Interior &amp; Design
+              </div>
             </div>
           )}
         </Link>

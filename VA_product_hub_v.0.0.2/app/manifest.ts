@@ -3,10 +3,10 @@ import type { MetadataRoute } from 'next';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
-    name: 'VA Product Hub — PIM & Media',
-    short_name: 'VA Hub',
+    name: 'Van Anh — Interior & Design',
+    short_name: 'Van Anh',
     description:
-      'Nền tảng quản trị sản phẩm (PIM), thư viện Media & 3D Workspace, tra cứu Showroom và báo giá BOQ.',
+      'Hệ thống quản trị sản phẩm (PIM), thư viện Media & 3D Workspace, tra cứu Showroom và báo giá BOQ — Van Anh Interior & Design.',
     start_url: '/',
     scope: '/',
     display: 'standalone',

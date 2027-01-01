@@ -1,10 +1,12 @@
-const CACHE_VERSION = 'va-hub-v1';
+const CACHE_VERSION = 'va-hub-v2';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
 const PRECACHE_URLS = [
   '/',
   '/manifest.webmanifest',
+  '/favicon.ico',
+  '/icons/va-mark.png',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/apple-touch-icon.png',
