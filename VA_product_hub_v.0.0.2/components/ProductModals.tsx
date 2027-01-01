@@ -237,7 +237,7 @@ function AddProductModal({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.15 }}
-      className="fixed inset-0 z-50 bg-sidebar/55 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-sidebar/55 flex items-center justify-center p-2 sm:p-4 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
       onClick={handleClose}
     >
       <m.div
@@ -246,10 +246,10 @@ function AddProductModal({
         exit={{ opacity: 0, y: 8, scale: 0.98 }}
         transition={{ duration: 0.18 }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl bg-surface rounded-lg border border-outline-variant shadow-lg overflow-hidden max-h-[90vh] flex flex-col"
+        className="w-full max-w-2xl bg-surface rounded-lg border border-outline-variant shadow-lg overflow-hidden max-h-[92dvh] flex flex-col"
       >
-        <div className="px-6 py-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-low">
-          <h2 className="font-display font-bold text-[18px] text-on-surface">
+        <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-low shrink-0">
+          <h2 className="font-display font-bold text-[16px] sm:text-[18px] text-on-surface">
             Thêm sản phẩm mới
           </h2>
           <button
@@ -262,7 +262,7 @@ function AddProductModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 overflow-y-auto space-y-5">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 overflow-y-auto overscroll-contain space-y-4 sm:space-y-5">
           {error && (
             <div className="text-[13px] text-error bg-error/10 border border-error/30 rounded-md px-3 py-2">
               {error}
@@ -435,7 +435,7 @@ function AddProductModal({
                   className="mt-1 w-full h-8 px-2.5 rounded border border-outline bg-surface text-[12px] font-mono tabular-nums focus:outline-none focus:border-primary"
                 />
               </label>
-              <label className="block">
+              <label className="block col-span-2 sm:col-span-1">
                 <span className="text-[11px] text-on-surface-variant">Giá bán lẻ</span>
                 <input
                   type="number"
@@ -713,7 +713,7 @@ function UploadMediaModal({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.15 }}
-      className="fixed inset-0 z-50 bg-sidebar/55 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-sidebar/55 flex items-center justify-center p-2 sm:p-4 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
       onClick={onClose}
     >
       <m.div
@@ -722,11 +722,11 @@ function UploadMediaModal({
         exit={{ opacity: 0, y: 8, scale: 0.98 }}
         transition={{ duration: 0.18 }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg bg-surface rounded-lg border border-outline-variant shadow-lg overflow-hidden"
+        className="w-full max-w-lg bg-surface rounded-lg border border-outline-variant shadow-lg overflow-hidden max-h-[92dvh] flex flex-col"
       >
-        <div className="px-6 py-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-low">
-          <div>
-            <h2 className="font-display font-bold text-[18px] text-on-surface">Tải lên Media</h2>
+        <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-outline-variant flex items-center justify-between gap-2 bg-surface-container-low shrink-0">
+          <div className="min-w-0">
+            <h2 className="font-display font-bold text-[16px] sm:text-[18px] text-on-surface">Tải lên Media</h2>
             <p className="text-[12px] text-on-surface-variant">
               Lưu trữ ảnh tham chiếu, mô hình 3D (.GLB), ảnh chụp thực tế hoặc từ URL.
             </p>
@@ -735,13 +735,13 @@ function UploadMediaModal({
             type="button"
             onClick={onClose}
             aria-label="Đóng"
-            className="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
+            className="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 overflow-y-auto overscroll-contain space-y-4">
           <div className="flex rounded-md border border-outline-variant overflow-hidden bg-surface-container-low p-0.5">
             <button
               type="button"

@@ -379,10 +379,10 @@ export default function ActivitiesPage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="font-display font-bold text-[24px] leading-tight tracking-tight text-on-surface">
+          <h1 className="font-display font-bold text-[20px] sm:text-[24px] leading-tight tracking-tight text-on-surface">
             Hoạt động gần đây
           </h1>
-          <p className="text-[13px] text-on-surface-variant mt-0.5">
+          <p className="text-[12px] sm:text-[13px] text-on-surface-variant mt-0.5">
             Tổng hợp sự kiện chính trong hệ thống — nhấn trực tiếp vào từng mục để mở phân hệ xem chi tiết.
           </p>
         </div>
@@ -433,7 +433,7 @@ export default function ActivitiesPage() {
       {/* Filter Bar */}
       <div className="bg-surface border border-outline-variant rounded-md p-3.5 space-y-3">
         <div className="flex flex-col lg:flex-row lg:items-center gap-3">
-          <div className="relative flex-1 min-w-[220px]">
+          <div className="relative flex-1 min-w-0">
             <Search className="w-4 h-4 text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
@@ -587,7 +587,7 @@ export default function ActivitiesPage() {
 
                       return (
                         <li key={act.id} className="cv-auto-row">
-                          <div className="group flex items-start justify-between gap-4 px-5 py-3.5 hover:bg-surface-container-low transition-colors">
+                          <div className="group flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-4 px-3.5 sm:px-5 py-3 sm:py-3.5 hover:bg-surface-container-low transition-colors">
                             <Link href={href} className="flex items-start gap-3.5 min-w-0 flex-1">
                               {act.thumbnail ? (
                                 <div className="w-11 h-11 rounded-md overflow-hidden border border-outline-variant bg-surface-container shrink-0 mt-0.5">
@@ -755,7 +755,7 @@ export default function ActivitiesPage() {
                     }
                     aria-label={`${cell.key}, ${count} sự kiện`}
                     aria-pressed={isSelected}
-                    className={`h-10 rounded-md flex flex-col items-center justify-center transition-colors ${
+                    className={`h-9 sm:h-10 rounded-md flex flex-col items-center justify-center transition-colors ${
                       isSelected
                         ? 'bg-primary text-on-primary font-semibold'
                         : !cell.inCurrentMonth

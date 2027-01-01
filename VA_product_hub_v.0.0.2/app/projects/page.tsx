@@ -101,13 +101,13 @@ export default function ProjectsPage() {
   return (
     <div className="space-y-5 page-enter">
       {/* Header & Project Switcher */}
-      <div className="bg-surface border border-outline-variant rounded-md p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 print:border-0 print:p-0">
-        <div className="space-y-1">
+      <div className="bg-surface border border-outline-variant rounded-md p-3.5 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 sm:gap-4 print:border-0 print:p-0">
+        <div className="space-y-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <select
               value={project.id}
               onChange={(e) => setSelectedId(e.target.value)}
-              className="font-display font-bold text-[20px] text-on-surface bg-transparent border-b border-outline hover:border-primary focus:outline-none pr-2 cursor-pointer print:border-0"
+              className="w-full sm:w-auto max-w-full font-display font-bold text-[17px] sm:text-[20px] text-on-surface bg-transparent border-b border-outline hover:border-primary focus:outline-none pr-2 cursor-pointer print:border-0"
             >
               {projects.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -184,7 +184,7 @@ export default function ProjectsPage() {
       {tab === 'boq' ? (
         <div className="bg-surface border border-outline-variant rounded-md overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full min-w-[700px] text-left border-collapse">
               <thead>
                 <tr className="bg-surface-container-low border-b border-outline-variant text-[11px] font-semibold uppercase text-on-surface-variant">
                   <th className="px-5 py-3">Hạng mục</th>
@@ -327,7 +327,7 @@ export default function ProjectsPage() {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-[13px]">
+            <table className="w-full min-w-[460px] text-left border-collapse text-[13px]">
               <thead>
                 <tr className="bg-surface-container-low border-b border-outline-variant text-[11px] font-semibold uppercase text-on-surface-variant">
                   <th className="px-4 py-2.5">Hạng mục sản phẩm</th>
@@ -353,8 +353,8 @@ export default function ProjectsPage() {
             </table>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-outline-variant">
-            <div className="grid grid-cols-3 gap-3 h-fit print:hidden">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 pt-4 border-t border-outline-variant">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 h-fit print:hidden">
               <label className="block">
                 <span className="text-[11px] font-semibold uppercase text-on-surface-variant">
                   Phí lắp đặt
@@ -452,14 +452,14 @@ export default function ProjectsPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setPickModalOpen(false)}
-            className="fixed inset-0 z-50 bg-sidebar/55 flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-sidebar/55 flex items-center justify-center p-2.5 sm:p-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
           >
             <m.div
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.97 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg bg-surface rounded-lg border border-outline-variant shadow-lg overflow-hidden"
+              className="w-full max-w-lg max-h-[92dvh] flex flex-col bg-surface rounded-lg border border-outline-variant shadow-lg overflow-hidden"
             >
               <div className="px-5 py-3.5 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
                 <h3 className="font-display font-bold text-[16px]">Chọn sản phẩm thêm vào BOQ</h3>
@@ -508,7 +508,7 @@ export default function ProjectsPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setCustomModalOpen(false)}
-            className="fixed inset-0 z-50 bg-sidebar/55 flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-sidebar/55 flex items-center justify-center p-2.5 sm:p-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
           >
             <m.form
               initial={{ opacity: 0, scale: 0.97 }}
@@ -516,7 +516,7 @@ export default function ProjectsPage() {
               exit={{ opacity: 0, scale: 0.97 }}
               onClick={(e) => e.stopPropagation()}
               onSubmit={handleAddCustom}
-              className="w-full max-w-md bg-surface rounded-lg border border-outline-variant shadow-lg overflow-hidden"
+              className="w-full max-w-md max-h-[92dvh] flex flex-col bg-surface rounded-lg border border-outline-variant shadow-lg overflow-hidden"
             >
               <div className="px-5 py-3.5 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
                 <h3 className="font-display font-bold text-[16px]">Thêm hạng mục tùy chỉnh</h3>

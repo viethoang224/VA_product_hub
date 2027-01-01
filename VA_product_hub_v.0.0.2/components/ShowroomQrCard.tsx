@@ -54,8 +54,8 @@ export function ShowroomQrCard({
         </span>
       </div>
 
-      <div className="flex items-center gap-4 p-3 rounded-md border border-outline-variant bg-surface-container-low">
-        <div className="w-24 h-24 rounded bg-white border border-outline-variant p-1.5 flex items-center justify-center shrink-0">
+      <div className="flex items-center gap-3 sm:gap-4 p-2.5 sm:p-3 rounded-md border border-outline-variant bg-surface-container-low">
+        <div className="w-20 h-20 sm:w-24 sm:h-24 rounded bg-white border border-outline-variant p-1.5 flex items-center justify-center shrink-0">
           {qrDataUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img

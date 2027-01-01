@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="va-bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A1128"/>
+      <stop offset="55%" stop-color="#001F54"/>
+      <stop offset="100%" stop-color="#034078"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#va-bg)"/>
+  <g stroke="#FFFFFC" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M256 116 L380 186 V326 L256 396 L132 326 V186 Z"/>
+    <path d="M256 256 L380 186"/>
+    <path d="M256 256 L132 186"/>
+    <path d="M256 256 V396"/>
+  </g>
+</svg>

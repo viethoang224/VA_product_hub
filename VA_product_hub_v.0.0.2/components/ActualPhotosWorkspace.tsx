@@ -596,7 +596,7 @@ export function ActualPhotosWorkspace({
                       <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-sm bg-black/60 text-white font-mono text-[11px] tabular-nums">
                         Góc {index + 1}
                       </span>
-                      <span className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-md bg-black/60 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-md bg-black/60 text-white flex items-center justify-center opacity-90 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">
                         <ZoomIn className="w-4 h-4" />
                       </span>
                     </button>
@@ -843,11 +843,11 @@ export function ActualPhotosWorkspace({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             onClick={() => setLightboxIndex(null)}
-            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-6 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl bg-surface border border-outline-variant rounded-md overflow-hidden"
+              className="relative w-full max-w-4xl max-h-[94dvh] flex flex-col bg-surface border border-outline-variant rounded-md overflow-hidden"
             >
               <div className="px-4 py-3 border-b border-outline-variant bg-surface flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2 min-w-0">
@@ -886,11 +886,11 @@ export function ActualPhotosWorkspace({
                 </div>
               </div>
 
-              <div className="relative bg-neutral-950 flex items-center justify-center max-h-[72vh] min-h-[320px]">
+              <div className="relative bg-neutral-950 flex items-center justify-center max-h-[68dvh] sm:max-h-[72dvh] min-h-[240px] sm:min-h-[320px]">
                 <FallbackImage
                   src={activeLightboxSrc}
                   alt={`Ảnh thực tế góc ${lightboxIndex + 1} - ${productName}`}
-                  className="max-h-[72vh] w-auto max-w-full object-contain"
+                  className="max-h-[68dvh] sm:max-h-[72dvh] w-auto max-w-full object-contain"
                 />
 
                 {photos.length > 1 && (

@@ -85,7 +85,8 @@ export default function ProductCatalogPage() {
   const [page, setPage] = useState(1);
   const pageSize = 9;
 
-  // Category Tree CRUD Modals
+  // Category Tree CRUD Modals & Mobile/Tablet collapsible tree
+  const [mobileTreeOpen, setMobileTreeOpen] = useState(false);
   const [catModal, setCatModal] = useState<CategoryModalState>(null);
   const [catInputName, setCatInputName] = useState('');
   const [deleteConfirm, setDeleteConfirm] = useState<DeleteConfirmState>(null);
@@ -301,11 +302,11 @@ export default function ProductCatalogPage() {
     <div className="space-y-5 page-enter">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <h1 className="font-display font-bold text-[24px] text-on-surface tracking-tight">
+        <div className="min-w-0">
+          <h1 className="font-display font-bold text-[20px] sm:text-[24px] text-on-surface tracking-tight">
             Danh mục sản phẩm
           </h1>
-          <p className="text-[13px] text-on-surface-variant mt-0.5">
+          <p className="text-[12px] sm:text-[13px] text-on-surface-variant mt-0.5">
             Quản trị cây danh mục đa cấp và duyệt toàn bộ sản phẩm trực quan theo dạng Gallery hoặc Bảng.
           </p>
         </div>
@@ -331,15 +332,34 @@ export default function ProductCatalogPage() {
 
       {/* Unified Split-Pane Layout: Left Editable Category Tree + Right Product Gallery/Table */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* LEFT COLUMN: Editable Category Tree */}
+        {/* LEFT COLUMN: Editable Category Tree (collapsible on mobile & tablet portrait) */}
         <aside className="lg:col-span-3 bg-surface border border-outline-variant rounded-md overflow-hidden lg:sticky lg:top-20">
-          <div className="px-3.5 py-3 border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 min-w-0">
+          <div className="px-3.5 py-2.5 sm:py-3 border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => setMobileTreeOpen((o) => !o)}
+              aria-expanded={mobileTreeOpen}
+              className="flex items-center gap-2 min-w-0 flex-1 text-left lg:pointer-events-none"
+            >
               <FolderTree className="w-4 h-4 text-primary shrink-0" />
-              <h2 className="font-display font-bold text-[14px] text-on-surface truncate">
-                Cây danh mục
-              </h2>
-            </div>
+              <div className="min-w-0 flex-1">
+                <h2 className="font-display font-bold text-[14px] text-on-surface truncate">
+                  Cây danh mục
+                </h2>
+                <span className="lg:hidden block text-[11px] text-on-surface-variant truncate">
+                  {activeSubCategory
+                    ? `${activeCategory?.name} › ${activeSubCategory.name}`
+                    : activeCategory
+                    ? activeCategory.name
+                    : `Tất cả (${products.length})`}
+                </span>
+              </div>
+              <ChevronDown
+                className={`w-4 h-4 text-on-surface-variant shrink-0 transition-transform lg:hidden ${
+                  mobileTreeOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
             <button
               type="button"
               onClick={() => openCatModal({ mode: 'add-root' })}
@@ -350,13 +370,18 @@ export default function ProductCatalogPage() {
             </button>
           </div>
 
-          <div className="p-2 space-y-1 max-h-[calc(100vh-12rem)] overflow-y-auto">
+          <div
+            className={`${
+              mobileTreeOpen ? 'block' : 'hidden lg:block'
+            } p-2 space-y-1 max-h-[55dvh] lg:max-h-[calc(100dvh-12rem)] overflow-y-auto overscroll-contain`}
+          >
             {/* Root Node: All Products */}
             <button
               type="button"
               onClick={() => {
                 setSelection({ type: 'all' });
                 setPage(1);
+                setMobileTreeOpen(false);
               }}
               className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-md text-left transition-colors ${
                 selection.type === 'all'
@@ -419,6 +444,7 @@ export default function ProductCatalogPage() {
                         onClick={() => {
                           setSelection({ type: 'category', categoryId: cat.id });
                           setPage(1);
+                          setMobileTreeOpen(false);
                         }}
                         className="flex-1 min-w-0 flex items-center gap-2 text-left py-0.5"
                       >
@@ -516,6 +542,7 @@ export default function ProductCatalogPage() {
                                     subId: ch.id,
                                   });
                                   setPage(1);
+                                  setMobileTreeOpen(false);
                                 }}
                                 className="flex-1 min-w-0 text-left text-[12px] truncate py-0.5"
                               >
@@ -643,7 +670,7 @@ export default function ProductCatalogPage() {
 
           {/* Filter & View Toolbar */}
           <div className="bg-surface border border-outline-variant rounded-md p-3 flex flex-col md:flex-row md:items-center gap-2.5">
-            <div className="relative flex-1 min-w-[180px]">
+            <div className="relative flex-1 min-w-0">
               <Search className="w-4 h-4 text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="search"
@@ -664,7 +691,7 @@ export default function ProductCatalogPage() {
                   setStatusFilter(e.target.value as 'ALL' | ProductStatus);
                   setPage(1);
                 }}
-                className="h-9 px-3 rounded-md border border-outline-variant bg-surface text-[13px] focus:outline-none focus:border-primary"
+                className="h-9 px-2.5 sm:px-3 rounded-md border border-outline-variant bg-surface text-[12px] sm:text-[13px] flex-1 sm:flex-none min-w-[130px] focus:outline-none focus:border-primary"
               >
                 <option value="ALL">Tất cả trạng thái</option>
                 <option value="ready">Sẵn sàng kinh doanh</option>
@@ -679,7 +706,7 @@ export default function ProductCatalogPage() {
                   setPage(1);
                 }}
                 aria-label="Lọc theo trạng thái duyệt ảnh"
-                className="h-9 px-3 rounded-md border border-outline-variant bg-surface text-[13px] focus:outline-none focus:border-primary"
+                className="h-9 px-2.5 sm:px-3 rounded-md border border-outline-variant bg-surface text-[12px] sm:text-[13px] flex-1 sm:flex-none min-w-[130px] focus:outline-none focus:border-primary"
               >
                 <option value="ALL">Tất cả duyệt ảnh</option>
                 <option value="approved">Đã duyệt ảnh</option>
@@ -690,7 +717,7 @@ export default function ProductCatalogPage() {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                className="h-9 px-3 rounded-md border border-outline-variant bg-surface text-[13px] focus:outline-none focus:border-primary"
+                className="h-9 px-2.5 sm:px-3 rounded-md border border-outline-variant bg-surface text-[12px] sm:text-[13px] flex-1 sm:flex-none min-w-[130px] focus:outline-none focus:border-primary"
               >
                 <option value="updated">Mới cập nhật</option>
                 <option value="completeness">Hoàn thiện cao nhất</option>
@@ -947,7 +974,7 @@ export default function ProductCatalogPage() {
           ) : (
             <div className="bg-surface border border-outline-variant rounded-md overflow-hidden">
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+                <table className="w-full min-w-[780px] text-left border-collapse">
                   <thead>
                     <tr className="bg-surface-container-low border-b border-outline-variant text-[11px] font-semibold uppercase tracking-wide text-on-surface-variant">
                       <th className="px-4 py-3 w-10">
@@ -1073,7 +1100,7 @@ export default function ProductCatalogPage() {
           )}
 
           {/* Pagination */}
-          <div className="flex items-center justify-between text-[13px] text-on-surface-variant pt-1">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] sm:text-[13px] text-on-surface-variant pt-1">
             <span className="tabular-nums">
               Hiển thị {filtered.length === 0 ? 0 : (safePage - 1) * pageSize + 1}–
               {Math.min(safePage * pageSize, filtered.length)} trên tổng {filtered.length} sản phẩm

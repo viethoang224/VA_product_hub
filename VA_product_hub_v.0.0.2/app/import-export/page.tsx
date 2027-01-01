@@ -143,7 +143,7 @@ export default function ImportExportPage() {
   return (
     <div className="space-y-5 page-enter">
       <div>
-        <h1 className="font-display font-bold text-[24px] text-on-surface tracking-tight">
+        <h1 className="font-display font-bold text-[20px] sm:text-[24px] text-on-surface tracking-tight">
           Nhập / Xuất dữ liệu (Import &amp; Export)
         </h1>
         <p className="text-[13px] text-on-surface-variant mt-0.5">
@@ -265,7 +265,7 @@ export default function ImportExportPage() {
           <h2 className="font-display font-bold text-[15px]">Lịch sử đồng bộ &amp; Xuất tệp</h2>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-[13px]">
+          <table className="w-full min-w-[680px] text-left border-collapse text-[13px]">
             <thead>
               <tr className="bg-surface-container-low border-b border-outline-variant text-[11px] font-semibold uppercase text-on-surface-variant">
                 <th className="px-5 py-2.5">Tên tệp</th>

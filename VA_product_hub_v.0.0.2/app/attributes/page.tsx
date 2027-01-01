@@ -56,7 +56,7 @@ export default function AttributesPage() {
     <div className="space-y-5 page-enter">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="font-display font-bold text-[24px] text-on-surface tracking-tight">
+          <h1 className="font-display font-bold text-[20px] sm:text-[24px] text-on-surface tracking-tight">
             Thuộc tính kỹ thuật (Attributes)
           </h1>
           <p className="text-[13px] text-on-surface-variant mt-0.5">
@@ -101,7 +101,7 @@ export default function AttributesPage() {
       {/* Table */}
       <div className="bg-surface border border-outline-variant rounded-md overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+          <table className="w-full min-w-[680px] text-left border-collapse">
             <thead>
               <tr className="bg-surface-container-low border-b border-outline-variant text-[11px] font-semibold uppercase text-on-surface-variant">
                 <th className="px-5 py-3">Mã trường</th>

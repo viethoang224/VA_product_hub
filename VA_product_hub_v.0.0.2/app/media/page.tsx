@@ -197,7 +197,8 @@ function MediaLibraryInner({
   const [bulkCategory, setBulkCategory] = useState<MediaCategory>('actual');
   const [bulkTagInput, setBulkTagInput] = useState('');
 
-  // Folder creation modal state
+  // Folder creation modal & mobile/tablet collapsible rail state
+  const [mobileRailOpen, setMobileRailOpen] = useState(false);
   const [newFolderOpen, setNewFolderOpen] = useState(false);
   const [newFolderName, setNewFolderName] = useState('');
   const [newFolderPath, setNewFolderPath] = useState('');
@@ -352,6 +353,8 @@ function MediaLibraryInner({
     return selectedIds.filter((id) => visibleSet.has(id));
   }, [filtered, selectedIds]);
 
+  const visibleSelectedSet = useMemo(() => new Set(visibleSelectedIds), [visibleSelectedIds]);
+
   const allVisibleSelected =
     filtered.length > 0 && visibleSelectedIds.length === filtered.length;
 
@@ -461,11 +464,11 @@ function MediaLibraryInner({
     <div className="space-y-5 page-enter">
       {/* Header & Direct Capture Actions */}
       <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
-        <div>
-          <h1 className="font-display font-bold text-[24px] text-on-surface tracking-tight">
+        <div className="min-w-0">
+          <h1 className="font-display font-bold text-[20px] sm:text-[24px] text-on-surface tracking-tight">
             Kho lưu trữ Media
           </h1>
-          <p className="text-[13px] text-on-surface-variant mt-0.5">
+          <p className="text-[12px] sm:text-[13px] text-on-surface-variant mt-0.5">
             Lưu trữ, tổ chức thư mục, phân loại &amp; lọc ảnh/video chụp từ Camera và màn hình nhanh, sẵn sàng duyệt và đồng bộ vào Product Management.
           </p>
         </div>
@@ -843,9 +846,31 @@ function MediaLibraryInner({
       </div>
 
       {/* Main Split: Integrated Folder & Classification Rail + Archive Workspace */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-start">
+        {/* Mobile & Tablet Toggle for Folder/Category/Tag Rail */}
+        <div className="lg:hidden">
+          <button
+            type="button"
+            onClick={() => setMobileRailOpen((o) => !o)}
+            aria-expanded={mobileRailOpen}
+            className="w-full h-10 px-3.5 rounded-md bg-surface border border-outline-variant flex items-center justify-between gap-2 text-[13px] font-semibold text-on-surface hover:bg-surface-container-low transition-colors"
+          >
+            <span className="flex items-center gap-2 min-w-0 truncate">
+              <Folder className="w-4 h-4 text-primary shrink-0" />
+              <span className="truncate">
+                Thư mục &amp; Nhãn
+                {folder !== 'ALL' ? ` · ${folder}` : ''}
+                {activeTag ? ` · #${activeTag}` : ''}
+              </span>
+            </span>
+            <span className="text-[11px] font-medium text-primary shrink-0">
+              {mobileRailOpen ? 'Thu gọn' : 'Mở bộ lọc'}
+            </span>
+          </button>
+        </div>
+
         {/* Left Sidebar: Folders + Category Breakdown + Tag Management */}
-        <aside className="lg:col-span-3 space-y-4">
+        <aside className={`${mobileRailOpen ? 'block' : 'hidden lg:block'} lg:col-span-3 space-y-4`}>
           {/* 1. Folders Tree with Create / Delete */}
           <div className="bg-surface border border-outline-variant rounded-md overflow-hidden">
             <div className="px-3.5 py-2.5 border-b border-outline-variant bg-surface-container-low/40 flex items-center justify-between gap-2">
@@ -922,7 +947,7 @@ function MediaLibraryInner({
                             if (folder === fld.path) setFolder('ALL');
                           }}
                           aria-label={`Xóa thư mục ${fld.path}`}
-                          className="p-0.5 rounded opacity-0 group-hover:opacity-100 text-on-surface-variant hover:text-red-700 transition-opacity"
+                          className="p-0.5 rounded opacity-100 lg:opacity-0 lg:group-hover:opacity-100 text-on-surface-variant hover:text-red-700 transition-opacity"
                         >
                           <Trash2 className="w-3 h-3" />
                         </button>
@@ -1157,7 +1182,7 @@ function MediaLibraryInner({
                 const meta = resolveMediaMeta(asset);
                 const statusInfo = approvalInfo(meta.approvalStatus, meta.syncedToProduct);
                 const StatusIcon = statusInfo.icon;
-                const isSelected = visibleSelectedIds.includes(asset.id);
+                const isSelected = visibleSelectedSet.has(asset.id);
 
                 return (
                   <div
@@ -1202,7 +1227,7 @@ function MediaLibraryInner({
                         className={`absolute top-2 left-2 w-7 h-7 rounded flex items-center justify-center transition-opacity ${
                           isSelected
                             ? 'bg-primary text-white opacity-100'
-                            : 'bg-black/60 text-white opacity-0 group-hover:opacity-100'
+                            : 'bg-black/60 text-white opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus:opacity-100'
                         }`}
                       >
                         {isSelected ? (
@@ -1244,7 +1269,7 @@ function MediaLibraryInner({
                             onClick={() => setConfirmDeleteId(asset.id)}
                             title="Xóa ảnh/video không phù hợp"
                             aria-label={`Xóa ${asset.filename}`}
-                            className="w-7 h-7 rounded bg-black/60 text-white hover:bg-red-700 flex items-center justify-center opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity"
+                            className="w-7 h-7 rounded bg-black/60 text-white hover:bg-red-700 flex items-center justify-center opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus:opacity-100 transition-opacity"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -1318,7 +1343,7 @@ function MediaLibraryInner({
             /* High-Density Inline-Classification Table View */
             <div className="bg-surface border border-outline-variant rounded-md overflow-hidden">
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+                <table className="w-full min-w-[760px] text-left border-collapse">
                   <thead>
                     <tr className="border-b border-outline-variant bg-surface-container-low/60 text-[11px] font-semibold text-on-surface-variant">
                       <th className="py-2.5 pl-4 pr-2 w-9">
@@ -1348,7 +1373,7 @@ function MediaLibraryInner({
                       const meta = resolveMediaMeta(asset);
                       const statusInfo = approvalInfo(meta.approvalStatus, meta.syncedToProduct);
                       const StatusIcon = statusInfo.icon;
-                      const checked = visibleSelectedIds.includes(asset.id);
+                      const checked = visibleSelectedSet.has(asset.id);
 
                       return (
                         <tr
@@ -1626,14 +1651,14 @@ function MediaLibraryInner({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveAssetId(null)}
-            className="fixed inset-0 z-50 bg-sidebar/65 flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-sidebar/65 flex items-center justify-center p-2 sm:p-4 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
           >
             <m.div
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.97 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-4xl bg-surface rounded-lg border border-outline-variant shadow-xl overflow-hidden max-h-[92vh] flex flex-col"
+              className="w-full max-w-4xl bg-surface rounded-lg border border-outline-variant shadow-xl overflow-hidden max-h-[94dvh] flex flex-col"
             >
               {/* Modal Header */}
               <div className="px-5 py-3.5 border-b border-outline-variant flex items-center justify-between gap-3 bg-surface-container-low">

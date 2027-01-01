@@ -292,10 +292,10 @@ export default function MediaReviewPage() {
             <span aria-hidden="true">/</span>
             <span className="text-on-surface font-medium">Duyệt &amp; Đồng bộ mẫu</span>
           </div>
-          <h1 className="font-display font-bold text-[24px] text-on-surface tracking-tight">
+          <h1 className="font-display font-bold text-[20px] sm:text-[24px] text-on-surface tracking-tight">
             Duyệt &amp; Đồng bộ mẫu
           </h1>
-          <p className="text-[13px] text-on-surface-variant mt-0.5">
+          <p className="text-[12px] sm:text-[13px] text-on-surface-variant mt-0.5">
             Kiểm định ảnh và video mẫu chụp từ Camera / màn hình, đối chiếu với hồ sơ sản phẩm và đồng bộ sao lưu vào Product Management.
           </p>
         </div>
@@ -392,10 +392,10 @@ export default function MediaReviewPage() {
       </div>
 
       {/* Main Split-Pane Approval Workstation */}
-      <div className="bg-surface border border-outline-variant rounded-md overflow-hidden grid grid-cols-1 lg:grid-cols-12 lg:divide-x divide-outline-variant">
-        {/* Left Pane: Approval Queue */}
-        <div className="lg:col-span-4 flex flex-col min-h-[540px] max-h-[760px]">
-          <div className="p-4 border-b border-outline-variant space-y-3 bg-surface-container-low/40">
+      <div className="bg-surface border border-outline-variant rounded-md overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-outline-variant">
+        {/* Left Pane: Approval Queue (compact on mobile/Z Flip/tablet portrait so stage stays reachable) */}
+        <div className="lg:col-span-4 flex flex-col max-h-[320px] lg:min-h-[540px] lg:max-h-[760px]">
+          <div className="p-3 sm:p-4 border-b border-outline-variant space-y-2.5 sm:space-y-3 bg-surface-container-low/40">
             {/* Queue Status Segmented Control */}
             <div className="grid grid-cols-4 gap-1 p-1 rounded-md bg-surface-container border border-outline-variant">
               {[
@@ -411,7 +411,7 @@ export default function MediaReviewPage() {
                     setQueueFilter(t.id);
                     setCheckedIds([]);
                   }}
-                  className={`h-7 px-1.5 rounded text-[11px] font-semibold transition-colors whitespace-nowrap ${
+                  className={`h-7 px-1 sm:px-1.5 rounded text-[10px] sm:text-[11px] font-semibold transition-colors whitespace-nowrap ${
                     queueFilter === t.id
                       ? 'bg-surface text-primary shadow-xs'
                       : 'text-on-surface-variant hover:text-on-surface'
@@ -724,7 +724,7 @@ export default function MediaReviewPage() {
                           : activeAsset.sizeLabel}
                       </span>
                     </div>
-                    <div className="relative h-72 rounded-md overflow-hidden bg-neutral-950 border border-outline-variant flex items-center justify-center">
+                    <div className="relative h-56 sm:h-72 rounded-md overflow-hidden bg-neutral-950 border border-outline-variant flex items-center justify-center">
                       {activeMeta.isVideo && activeAsset.videoUrl ? (
                         <video
                           src={activeAsset.videoUrl}
@@ -773,7 +773,7 @@ export default function MediaReviewPage() {
                             : 'Chưa có ảnh thực tế'}
                         </span>
                       </div>
-                      <div className="relative h-72 rounded-md overflow-hidden bg-surface-container border border-outline-variant">
+                      <div className="relative h-56 sm:h-72 rounded-md overflow-hidden bg-surface-container border border-outline-variant">
                         <FallbackImage
                           src={targetProduct.actualImage || targetProduct.image}
                           alt={targetProduct.name}
@@ -984,7 +984,7 @@ export default function MediaReviewPage() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+          <table className="w-full min-w-[740px] text-left border-collapse">
             <thead>
               <tr className="border-b border-outline-variant bg-surface-container-low/60 text-[11px] font-semibold text-on-surface-variant">
                 <th className="py-2.5 px-4">Tệp Media</th>

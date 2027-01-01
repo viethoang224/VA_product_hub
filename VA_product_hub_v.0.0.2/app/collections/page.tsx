@@ -61,7 +61,7 @@ export default function CollectionsPage() {
     <div className="space-y-5 page-enter">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="font-display font-bold text-[24px] text-on-surface tracking-tight">
+          <h1 className="font-display font-bold text-[20px] sm:text-[24px] text-on-surface tracking-tight">
             Bộ sưu tập &amp; Lookbook
           </h1>
           <p className="text-[13px] text-on-surface-variant mt-0.5">
@@ -258,14 +258,14 @@ export default function CollectionsPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setPreviewCollection(null)}
-            className="fixed inset-0 z-50 bg-sidebar/60 flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-sidebar/60 flex items-center justify-center p-2.5 sm:p-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
           >
             <m.div
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.97 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl bg-surface rounded-lg border border-outline-variant shadow-lg overflow-hidden"
+              className="w-full max-w-2xl max-h-[92dvh] flex flex-col bg-surface rounded-lg border border-outline-variant shadow-lg overflow-hidden"
             >
               <div className="px-6 py-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-low print:hidden">
                 <h3 className="font-display font-bold text-[16px]">
@@ -285,8 +285,8 @@ export default function CollectionsPage() {
                   </button>
                 </div>
               </div>
-              <div className="p-6 space-y-4">
-                <div className="grid grid-cols-2 gap-3 h-64">
+              <div className="p-4 sm:p-6 overflow-y-auto overscroll-contain space-y-4">
+                <div className="grid grid-cols-2 gap-2 sm:gap-3 h-44 sm:h-64">
                   <FallbackImage
                     src={previewCollection.images[0]}
                     alt={previewCollection.name}

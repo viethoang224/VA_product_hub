@@ -381,8 +381,8 @@ export function ThreeLampViewer({ product, tier, onExport }: ThreeLampViewerProp
 
     const isSoftwareGl = detectSoftwareGl();
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const width = Math.max(320, el.clientWidth);
-    const height = Math.max(340, el.clientHeight);
+    const width = Math.max(240, el.clientWidth);
+    const height = Math.max(240, el.clientHeight);
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xedf1fc);
@@ -568,8 +568,8 @@ export function ThreeLampViewer({ product, tier, onExport }: ThreeLampViewerProp
 
     const resizeObserver = new ResizeObserver(() => {
       if (!el || disposed) return;
-      const w = Math.max(320, el.clientWidth);
-      const h = Math.max(340, el.clientHeight);
+      const w = Math.max(240, el.clientWidth);
+      const h = Math.max(240, el.clientHeight);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -799,7 +799,7 @@ export function ThreeLampViewer({ product, tier, onExport }: ThreeLampViewerProp
         </div>
       </div>
 
-      <div className="relative w-full h-[400px] bg-surface-container">
+      <div className="relative w-full h-[280px] sm:h-[360px] lg:h-[400px] bg-surface-container">
         <div ref={containerRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
         {contextLost && (
           <div className="absolute inset-0 bg-surface-container flex flex-col items-center justify-center gap-2 p-6 text-center">

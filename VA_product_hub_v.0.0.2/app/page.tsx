@@ -131,56 +131,56 @@ export default function DashboardPage() {
     <div className="space-y-6 page-enter">
       {/* Page Title Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <h1 className="font-display font-bold text-[24px] leading-tight tracking-tight text-on-surface">
+        <div className="min-w-0">
+          <h1 className="font-display font-bold text-[20px] sm:text-[24px] leading-tight tracking-tight text-on-surface">
             Tổng quan Workspace
           </h1>
-          <p className="text-[13px] text-on-surface-variant mt-0.5">
+          <p className="text-[12px] sm:text-[13px] text-on-surface-variant mt-0.5">
             Theo dõi nhanh vòng đời dữ liệu sản phẩm, hộp thư Capture Inbox và tiến độ các dự án decor.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => setUploadModalOpen(true)}
-            className="h-9 px-3.5 rounded-md border border-outline bg-surface text-[13px] font-medium text-on-surface hover:bg-surface-container transition-colors"
+            className="h-9 px-3 sm:px-3.5 rounded-md border border-outline bg-surface text-[12px] sm:text-[13px] font-medium text-on-surface hover:bg-surface-container transition-colors whitespace-nowrap"
           >
             Tải lên Media
           </button>
           <button
             type="button"
             onClick={() => setAddProductModalOpen(true)}
-            className="h-9 px-4 rounded-md bg-primary text-on-primary text-[13px] font-semibold hover:bg-secondary transition-colors"
+            className="h-9 px-3.5 sm:px-4 rounded-md bg-primary text-on-primary text-[12px] sm:text-[13px] font-semibold hover:bg-secondary transition-colors whitespace-nowrap"
           >
             + Thêm sản phẩm
           </button>
         </div>
       </div>
 
-      {/* KPI Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      {/* KPI Row (2-col on phones/Z Flip & tablet, 4-col on desktop) */}
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-2.5 sm:gap-4">
         {kpis.map((kpi) => {
           const Icon = kpi.icon;
           return (
             <Link
               key={kpi.title}
               href={kpi.href}
-              className="group bg-surface border border-outline-variant rounded-md p-4 hover:border-primary/50 transition-colors flex items-start justify-between gap-3"
+              className="group bg-surface border border-outline-variant rounded-md p-3 sm:p-4 hover:border-primary/50 transition-colors flex items-start justify-between gap-2 sm:gap-3"
             >
               <div className="min-w-0">
-                <div className="text-[12px] font-semibold text-on-surface-variant uppercase tracking-wide">
+                <div className="text-[10px] sm:text-[12px] font-semibold text-on-surface-variant uppercase tracking-wide truncate">
                   {kpi.title}
                 </div>
-                <div className="font-display font-bold text-[28px] leading-tight text-on-surface mt-1 tabular-nums">
+                <div className="font-display font-bold text-[22px] sm:text-[28px] leading-tight text-on-surface mt-1 tabular-nums">
                   {kpi.value}
                 </div>
-                <div className="text-[12px] text-on-surface-variant mt-1 flex items-center gap-1">
-                  <TrendingUp className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                <div className="text-[11px] sm:text-[12px] text-on-surface-variant mt-1 flex items-center gap-1">
+                  <TrendingUp className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-700 shrink-0" />
                   <span className="truncate">{kpi.delta}</span>
                 </div>
               </div>
-              <div className={`w-10 h-10 rounded-md flex items-center justify-center shrink-0 ${kpi.tone}`}>
-                <Icon className="w-5 h-5" />
+              <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-md flex items-center justify-center shrink-0 ${kpi.tone}`}>
+                <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
             </Link>
           );
@@ -219,7 +219,7 @@ export default function DashboardPage() {
                 Hộp thư Capture Inbox đã sạch sẽ. Nhấn &ldquo;Tải lên Media&rdquo; để thêm mẫu tham chiếu mới.
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
                 {captures.map((cap) => (
                   <div
                     key={cap.id}
@@ -353,7 +353,7 @@ export default function DashboardPage() {
             </Link>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full min-w-[620px] text-left border-collapse">
               <thead>
                 <tr className="bg-surface-container-low border-b border-outline-variant text-[11px] font-semibold uppercase tracking-wide text-on-surface-variant">
                   <th className="px-5 py-3">Dự án / Khách hàng</th>

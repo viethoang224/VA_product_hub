@@ -452,7 +452,7 @@ function ShowroomLookupDialog({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.14 }}
-      className="fixed inset-0 z-50 bg-sidebar/60 flex items-center justify-center p-3 sm:p-4"
+      className="fixed inset-0 z-50 bg-sidebar/60 flex items-center justify-center p-2 sm:p-4 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
       onClick={handleClose}
     >
       <m.div
@@ -461,19 +461,19 @@ function ShowroomLookupDialog({
         exit={{ opacity: 0, y: 8, scale: 0.985 }}
         transition={{ duration: 0.16 }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-3xl bg-surface rounded-lg border border-outline-variant shadow-xl overflow-hidden max-h-[92vh] flex flex-col"
+        className="w-full max-w-3xl bg-surface rounded-lg border border-outline-variant shadow-xl overflow-hidden max-h-[94dvh] flex flex-col"
       >
         {/* Header */}
-        <div className="px-5 py-3.5 border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-3">
+        <div className="px-3.5 py-3 sm:px-5 sm:py-3.5 border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-2 sm:gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
               {activeTab === 'qr' ? <QrCode className="w-4 h-4" /> : <Camera className="w-4 h-4" />}
             </div>
             <div className="min-w-0">
-              <h2 className="font-display font-bold text-[17px] text-on-surface truncate">
+              <h2 className="font-display font-bold text-[15px] sm:text-[17px] text-on-surface truncate">
                 Tra cứu nhanh Showroom &amp; Sales
               </h2>
-              <p className="text-[11px] text-on-surface-variant truncate">
+              <p className="text-[11px] text-on-surface-variant truncate hidden sm:block">
                 Quét tem QR mẫu trưng bày hoặc chụp/tải ảnh khách gửi để đối chiếu giá tức thì
               </p>
             </div>
@@ -507,41 +507,41 @@ function ShowroomLookupDialog({
         </div>
 
         {/* Mode Switcher Tabs */}
-        <div className="px-5 pt-3.5 pb-3 border-b border-outline-variant bg-surface flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex p-1 rounded-md bg-surface-container border border-outline-variant">
+        <div className="px-3.5 sm:px-5 pt-3 pb-2.5 sm:pt-3.5 sm:pb-3 border-b border-outline-variant bg-surface flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-3 shrink-0">
+          <div className="grid grid-cols-2 sm:inline-flex p-1 rounded-md bg-surface-container border border-outline-variant w-full sm:w-auto">
             <button
               type="button"
               onClick={() => handleSwitchTab('visual')}
-              className={`h-8 px-3.5 rounded text-[13px] font-semibold inline-flex items-center gap-1.5 transition-colors ${
+              className={`h-8 px-2.5 sm:px-3.5 rounded text-[12px] sm:text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors ${
                 activeTab === 'visual'
                   ? 'bg-primary text-on-primary'
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Tìm bằng ảnh khách gửi</span>
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">Tìm bằng ảnh</span>
             </button>
             <button
               type="button"
               onClick={() => handleSwitchTab('qr')}
-              className={`h-8 px-3.5 rounded text-[13px] font-semibold inline-flex items-center gap-1.5 transition-colors ${
+              className={`h-8 px-2.5 sm:px-3.5 rounded text-[12px] sm:text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors ${
                 activeTab === 'qr'
                   ? 'bg-primary text-on-primary'
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
-              <QrCode className="w-3.5 h-3.5" />
-              <span>Quét QR mẫu Showroom</span>
+              <QrCode className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">Quét QR mẫu</span>
             </button>
           </div>
 
           {projects.length > 0 && (
-            <div className="flex items-center gap-2 text-[12px]">
-              <span className="text-on-surface-variant whitespace-nowrap">Thêm nhanh vào BOQ:</span>
+            <div className="flex items-center gap-2 text-[12px] min-w-0">
+              <span className="text-on-surface-variant whitespace-nowrap">BOQ:</span>
               <select
                 value={targetProjectId}
                 onChange={(e) => setTargetProjectId(e.target.value)}
-                className="h-8 px-2.5 rounded-md border border-outline bg-surface text-[12px] font-medium text-on-surface max-w-[200px]"
+                className="h-8 px-2.5 rounded-md border border-outline bg-surface text-[12px] font-medium text-on-surface flex-1 sm:flex-none sm:max-w-[200px] min-w-0"
               >
                 {projects.map((pr) => (
                   <option key={pr.id} value={pr.id}>
@@ -554,7 +554,7 @@ function ShowroomLookupDialog({
         </div>
 
         {/* Body */}
-        <div className="p-5 overflow-y-auto space-y-5 flex-1">
+        <div className="p-3.5 sm:p-5 overflow-y-auto overscroll-contain space-y-4 sm:space-y-5 flex-1">
           {activeTab === 'visual' ? (
             <>
               <input
@@ -968,7 +968,7 @@ function ShowroomLookupDialog({
                         className="w-full h-full object-cover"
                       />
                       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                        <div className="w-44 h-44 rounded-lg border-2 border-white/90 shadow-[0_0_0_9999px_rgba(10,17,40,0.45)]" />
+                        <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-lg border-2 border-white/90 shadow-[0_0_0_9999px_rgba(10,17,40,0.45)]" />
                       </div>
                       <div className="absolute bottom-2.5 inset-x-0 text-center">
                         <span className="inline-block px-3 py-1 rounded bg-sidebar/85 text-white text-[11px] font-medium">

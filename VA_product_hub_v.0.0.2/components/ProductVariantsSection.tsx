@@ -352,7 +352,7 @@ export function ProductVariantsSection({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.14 }}
             onClick={() => setModalOpen(false)}
-            className="fixed inset-0 z-50 bg-sidebar/55 flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-sidebar/55 flex items-center justify-center p-2.5 sm:p-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
           >
             <m.form
               initial={{ opacity: 0, scale: 0.97 }}
@@ -361,7 +361,7 @@ export function ProductVariantsSection({
               transition={{ duration: 0.15 }}
               onClick={(e) => e.stopPropagation()}
               onSubmit={handleSubmit}
-              className="w-full max-w-md bg-surface rounded-lg border border-outline-variant shadow-lg overflow-hidden"
+              className="w-full max-w-md max-h-[92dvh] flex flex-col bg-surface rounded-lg border border-outline-variant shadow-lg overflow-hidden"
             >
               <div className="px-5 py-3.5 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
                 <div>
@@ -382,7 +382,7 @@ export function ProductVariantsSection({
                 </button>
               </div>
 
-              <div className="p-5 space-y-4">
+              <div className="p-4 sm:p-5 overflow-y-auto overscroll-contain space-y-4">
                 <div>
                   <label className="block">
                     <span className="text-[12px] font-semibold uppercase text-on-surface-variant">
@@ -440,7 +440,7 @@ export function ProductVariantsSection({
                   />
                 </label>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <label className="block">
                     <span className="text-[12px] font-semibold uppercase text-on-surface-variant">
                       Giá bán lẻ (VND)

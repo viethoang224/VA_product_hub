@@ -31,9 +31,11 @@ import {
   QrCode,
   ChevronDown,
   Check,
+  Smartphone,
 } from 'lucide-react';
 import { useHubActions, useHubSelector } from '@/lib/store';
 import { FallbackImage } from './FallbackImage';
+import { isRunningStandalone, triggerPwaInstallGuide } from './PwaInstallPrompt';
 
 interface NavItem {
   label: string;
@@ -119,6 +121,39 @@ const SidebarPendingBadge = memo(function SidebarPendingBadge() {
   );
 });
 
+const SidebarInstallButton = memo(function SidebarInstallButton({
+  onAfterClick,
+}: {
+  onAfterClick: () => void;
+}) {
+  const [standalone, setStandalone] = useState(true);
+
+  useEffect(() => {
+    setStandalone(isRunningStandalone());
+    const onInstalled = () => setStandalone(true);
+    window.addEventListener('appinstalled', onInstalled);
+    return () => window.removeEventListener('appinstalled', onInstalled);
+  }, []);
+
+  if (standalone) return null;
+
+  return (
+    <div className="px-3 pt-2 shrink-0">
+      <button
+        type="button"
+        onClick={() => {
+          onAfterClick();
+          triggerPwaInstallGuide();
+        }}
+        className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md border border-white/15 bg-white/6 hover:bg-white/12 text-left text-[12px] font-medium text-white transition-colors"
+      >
+        <Smartphone className="w-4 h-4 text-sky-300 shrink-0" />
+        <span className="truncate">Thêm vào màn hình chính</span>
+      </button>
+    </div>
+  );
+});
+
 const SidebarUserCard = memo(function SidebarUserCard({
   onNavigate,
 }: {
@@ -164,19 +199,27 @@ const SidebarContent = memo(function SidebarContent({
   isMobile,
   onToggleCollapse,
   onCloseMobile,
+  onQuickUpload,
+  onQuickVisualSearch,
 }: {
   pathname: string;
   collapsed: boolean;
   isMobile: boolean;
   onToggleCollapse: () => void;
   onCloseMobile: () => void;
+  onQuickUpload?: () => void;
+  onQuickVisualSearch?: (tab: 'visual' | 'qr') => void;
 }) {
   const expanded = !collapsed || isMobile;
 
   return (
-    <div className="flex flex-col h-full bg-sidebar text-white select-none">
+    <div
+      className={`flex flex-col h-full bg-sidebar text-white select-none ${
+        isMobile ? 'pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]' : ''
+      }`}
+    >
       {/* Brand header */}
-      <div className="h-16 px-4 flex items-center justify-between border-b border-white/10 shrink-0">
+      <div className="h-14 sm:h-16 px-4 flex items-center justify-between border-b border-white/10 shrink-0">
         <Link
           href="/"
           onClick={onCloseMobile}
@@ -199,7 +242,7 @@ const SidebarContent = memo(function SidebarContent({
             type="button"
             onClick={onCloseMobile}
             aria-label="Đóng menu"
-            className="p-1.5 rounded-md text-sidebar-muted hover:text-white hover:bg-white/10"
+            className="p-2 rounded-md text-sidebar-muted hover:text-white hover:bg-white/10"
           >
             <X className="w-5 h-5" />
           </button>
@@ -218,6 +261,45 @@ const SidebarContent = memo(function SidebarContent({
           </button>
         )}
       </div>
+
+      {/* Mobile/Tablet quick actions inside drawer for narrow phones & Z Flip */}
+      {isMobile && onQuickUpload && onQuickVisualSearch && (
+        <div className="px-3 pt-3 pb-2 border-b border-white/10 grid grid-cols-3 gap-1.5 shrink-0 sm:hidden">
+          <button
+            type="button"
+            onClick={() => {
+              onCloseMobile();
+              onQuickUpload();
+            }}
+            className="flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-md bg-white/8 hover:bg-white/14 text-[10px] font-medium text-white"
+          >
+            <Upload className="w-4 h-4 text-sky-300" />
+            <span className="truncate">Tải Media</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              onCloseMobile();
+              onQuickVisualSearch('visual');
+            }}
+            className="flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-md bg-white/8 hover:bg-white/14 text-[10px] font-medium text-white"
+          >
+            <Camera className="w-4 h-4 text-sky-300" />
+            <span className="truncate">Tìm ảnh AI</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              onCloseMobile();
+              onQuickVisualSearch('qr');
+            }}
+            className="flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-md bg-white/8 hover:bg-white/14 text-[10px] font-medium text-white"
+          >
+            <QrCode className="w-4 h-4 text-sky-300" />
+            <span className="truncate">Quét QR</span>
+          </button>
+        </div>
+      )}
 
       {/* Nav groups */}
       <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-5">
@@ -259,6 +341,9 @@ const SidebarContent = memo(function SidebarContent({
           </div>
         ))}
       </nav>
+
+      {/* Bottom Install App Button (hidden once running as installed standalone app) */}
+      {expanded && <SidebarInstallButton onAfterClick={onCloseMobile} />}
 
       {/* Bottom Workspace User card */}
       {expanded && <SidebarUserCard onNavigate={onCloseMobile} />}
@@ -328,8 +413,8 @@ const HeaderGlobalSearch = memo(function HeaderGlobalSearch() {
     searchResults.projects.length > 0;
 
   return (
-    <div ref={searchRef} className="relative flex-1">
-      <Search className="w-4 h-4 text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+    <div ref={searchRef} className="relative flex-1 min-w-0">
+      <Search className="w-4 h-4 text-on-surface-variant absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
       <input
         type="search"
         value={searchQuery}
@@ -338,10 +423,10 @@ const HeaderGlobalSearch = memo(function HeaderGlobalSearch() {
           setSearchQuery(e.target.value);
           setSearchFocused(true);
         }}
-        placeholder="Tìm kiếm sản phẩm, media, dự án BOQ..."
-        className="w-full h-9 pl-9 pr-20 rounded-md bg-surface-container-low border border-outline-variant text-[13px] placeholder:text-on-surface-variant/75 focus:outline-none focus:bg-surface focus:border-primary transition-colors"
+        placeholder="Tìm sản phẩm, media, BOQ..."
+        className="w-full h-9 pl-8 sm:pl-9 pr-14 sm:pr-20 rounded-md bg-surface-container-low border border-outline-variant text-[13px] placeholder:text-on-surface-variant/75 focus:outline-none focus:bg-surface focus:border-primary transition-colors"
       />
-      <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-0.5">
+      <div className="absolute right-1 sm:right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-0.5">
         <button
           type="button"
           onClick={() => openVisualSearch('visual')}
@@ -369,7 +454,7 @@ const HeaderGlobalSearch = memo(function HeaderGlobalSearch() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.14 }}
-            className="absolute left-0 right-0 mt-1.5 bg-surface border border-outline-variant rounded-md shadow-lg overflow-hidden z-40 max-h-96 overflow-y-auto"
+            className="fixed inset-x-2.5 top-[calc(3.5rem+env(safe-area-inset-top))] sm:absolute sm:inset-x-0 sm:top-full sm:mt-1.5 bg-surface border border-outline-variant rounded-md shadow-lg overflow-hidden z-40 max-h-[min(24rem,65dvh)] overflow-y-auto overscroll-contain"
           >
             {!hasResults ? (
               <div className="p-4 text-[13px] text-on-surface-variant text-center">
@@ -522,7 +607,7 @@ const HeaderNotifications = memo(function HeaderNotifications() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.14 }}
-            className="absolute right-0 mt-1.5 w-80 bg-surface border border-outline-variant rounded-md shadow-lg overflow-hidden z-40"
+            className="fixed inset-x-2.5 top-[calc(3.5rem+env(safe-area-inset-top))] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-1.5 sm:w-80 bg-surface border border-outline-variant rounded-md shadow-lg overflow-hidden z-40"
           >
             <div className="px-4 py-2.5 border-b border-outline-variant flex items-center justify-between bg-surface-container-low">
               <span className="text-[13px] font-semibold text-on-surface">
@@ -596,12 +681,12 @@ const HeaderProfileSwitcher = memo(function HeaderProfileSwitcher() {
   }, [profileOpen]);
 
   return (
-    <div ref={profileRef} className="relative pl-2 ml-1 border-l border-outline-variant">
+    <div ref={profileRef} className="relative pl-1.5 sm:pl-2 sm:ml-1 border-l border-outline-variant">
       <button
         type="button"
         onClick={() => setProfileOpen((o) => !o)}
         aria-label="Chuyển tài khoản làm việc"
-        className="flex items-center gap-2 py-1 px-1.5 rounded-md hover:bg-surface-container-low transition-colors"
+        className="flex items-center gap-2 py-1 px-1 sm:px-1.5 rounded-md hover:bg-surface-container-low transition-colors"
       >
         {currentUser.avatar ? (
           <div className="w-8 h-8 rounded-full overflow-hidden border border-outline-variant shrink-0">
@@ -637,7 +722,7 @@ const HeaderProfileSwitcher = memo(function HeaderProfileSwitcher() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.14 }}
-            className="absolute right-0 mt-1.5 w-72 bg-surface border border-outline-variant rounded-md shadow-lg overflow-hidden z-40"
+            className="fixed inset-x-2.5 top-[calc(3.5rem+env(safe-area-inset-top))] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-1.5 sm:w-72 bg-surface border border-outline-variant rounded-md shadow-lg overflow-hidden z-40 max-h-[75dvh] overflow-y-auto overscroll-contain"
           >
             <div className="px-3.5 py-2.5 border-b border-outline-variant bg-surface-container-low">
               <div className="text-[12px] font-semibold text-on-surface">
@@ -713,20 +798,21 @@ const HeaderProfileSwitcher = memo(function HeaderProfileSwitcher() {
 
 export function HubShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { setAddProductModalOpen, setUploadModalOpen } = useHubActions();
+  const { setAddProductModalOpen, setUploadModalOpen, openVisualSearch } = useHubActions();
 
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleToggleCollapse = useCallback(() => setCollapsed((c) => !c), []);
   const handleCloseMobile = useCallback(() => setMobileOpen(false), []);
+  const handleQuickUpload = useCallback(() => setUploadModalOpen(true), [setUploadModalOpen]);
 
   return (
-    <div className="min-h-screen flex bg-surface-container-low text-on-surface">
-      {/* Desktop Sidebar */}
+    <div className="min-h-[100dvh] flex bg-surface-container-low text-on-surface">
+      {/* Desktop Sidebar (compact on iPad landscape, full on wide desktop) */}
       <aside
-        className={`hidden lg:block shrink-0 sticky top-0 h-screen transition-[width] duration-200 z-30 print:hidden ${
-          collapsed ? 'w-[72px]' : 'w-64'
+        className={`hidden lg:block shrink-0 sticky top-0 h-[100dvh] transition-[width] duration-200 z-30 print:hidden ${
+          collapsed ? 'w-[72px]' : 'w-60 xl:w-64'
         }`}
       >
         <SidebarContent
@@ -738,7 +824,7 @@ export function HubShell({ children }: { children: React.ReactNode }) {
         />
       </aside>
 
-      {/* Mobile Sidebar Drawer */}
+      {/* Mobile & Tablet Portrait Sidebar Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <>
@@ -751,11 +837,11 @@ export function HubShell({ children }: { children: React.ReactNode }) {
               className="fixed inset-0 bg-sidebar/60 z-40 lg:hidden print:hidden"
             />
             <m.aside
-              initial={{ x: -264 }}
+              initial={{ x: -280 }}
               animate={{ x: 0 }}
-              exit={{ x: -264 }}
+              exit={{ x: -280 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="fixed left-0 top-0 bottom-0 w-64 z-50 lg:hidden print:hidden"
+              className="fixed left-0 top-0 bottom-0 w-[min(17.5rem,84vw)] h-[100dvh] z-50 lg:hidden print:hidden"
             >
               <SidebarContent
                 pathname={pathname}
@@ -763,6 +849,8 @@ export function HubShell({ children }: { children: React.ReactNode }) {
                 isMobile
                 onToggleCollapse={handleToggleCollapse}
                 onCloseMobile={handleCloseMobile}
+                onQuickUpload={handleQuickUpload}
+                onQuickVisualSearch={openVisualSearch}
               />
             </m.aside>
           </>
@@ -771,48 +859,52 @@ export function HubShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Column */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Sticky Global Header */}
-        <header className="sticky top-0 z-20 h-16 bg-surface border-b border-outline-variant px-4 lg:px-6 flex items-center justify-between gap-3 print:hidden">
-          <div className="flex items-center gap-3 flex-1 max-w-xl">
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              aria-label="Mở menu điều hướng"
-              className="lg:hidden p-2 rounded-md text-on-surface-variant hover:bg-surface-container"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
+        {/* Sticky Global Header with iPhone safe-area support */}
+        <header className="sticky top-0 z-20 pt-[env(safe-area-inset-top)] bg-surface border-b border-outline-variant print:hidden">
+          <div className="h-14 sm:h-16 px-2.5 sm:px-4 lg:px-6 flex items-center justify-between gap-1.5 sm:gap-3">
+            <div className="flex items-center gap-1.5 sm:gap-3 flex-1 min-w-0 max-w-xl">
+              <button
+                type="button"
+                onClick={() => setMobileOpen(true)}
+                aria-label="Mở menu điều hướng"
+                className="lg:hidden w-9 h-9 rounded-md flex items-center justify-center text-on-surface-variant hover:bg-surface-container shrink-0"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
 
-            <HeaderGlobalSearch />
-          </div>
+              <HeaderGlobalSearch />
+            </div>
 
-          {/* Header Actions */}
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setUploadModalOpen(true)}
-              className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-outline bg-surface text-[13px] font-medium text-on-surface hover:bg-surface-container-low transition-colors whitespace-nowrap"
-            >
-              <Upload className="w-3.5 h-3.5" />
-              <span>Tải lên Media</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setAddProductModalOpen(true)}
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md bg-primary text-on-primary text-[13px] font-semibold hover:bg-secondary transition-colors whitespace-nowrap"
-            >
-              <Plus className="w-4 h-4" />
-              <span className="hidden sm:inline">Thêm sản phẩm</span>
-            </button>
+            {/* Header Actions */}
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setUploadModalOpen(true)}
+                className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-outline bg-surface text-[13px] font-medium text-on-surface hover:bg-surface-container-low transition-colors whitespace-nowrap"
+              >
+                <Upload className="w-3.5 h-3.5" />
+                <span className="hidden md:inline">Tải lên Media</span>
+                <span className="md:hidden">Tải lên</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setAddProductModalOpen(true)}
+                aria-label="Thêm sản phẩm"
+                className="inline-flex items-center justify-center gap-1.5 w-9 sm:w-auto h-9 sm:px-3.5 rounded-md bg-primary text-on-primary text-[13px] font-semibold hover:bg-secondary transition-colors whitespace-nowrap"
+              >
+                <Plus className="w-4 h-4 shrink-0" />
+                <span className="hidden sm:inline">Thêm sản phẩm</span>
+              </button>
 
-            <HeaderNotifications />
-            <HeaderProfileSwitcher />
+              <HeaderNotifications />
+              <HeaderProfileSwitcher />
+            </div>
           </div>
         </header>
 
         {/* Main View Area */}
-        <main className="flex-1 min-w-0 p-4 lg:p-6">
-          <div className="max-w-[1440px] mx-auto w-full">{children}</div>
+        <main className="flex-1 min-w-0 p-3 sm:p-4 lg:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+          <div className="max-w-[1440px] mx-auto w-full min-w-0">{children}</div>
         </main>
       </div>
     </div>

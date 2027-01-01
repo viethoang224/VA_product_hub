@@ -7,6 +7,7 @@ import { HubProvider, useHubOverlay } from '@/lib/store';
 import { HubShell } from './HubShell';
 import { ToastViewport } from './ToastViewport';
 import { RouteProgressBar } from './RouteProgressBar';
+import { PwaInstallPrompt } from './PwaInstallPrompt';
 
 const LazyProductModals = dynamic(
   () => import('./ProductModals').then((mod) => mod.ProductModals),
@@ -64,6 +65,7 @@ export function AppFrame({ children }: { children: React.ReactNode }) {
           <RouteProgressBar />
           <HubShell>{children}</HubShell>
           <HubOverlays />
+          <PwaInstallPrompt />
           <ToastViewport />
         </HubProvider>
       </MotionConfig>

@@ -14,7 +14,7 @@ export default function SettingsPage() {
   return (
     <div className="space-y-5 max-w-4xl page-enter">
       <div>
-        <h1 className="font-display font-bold text-[24px] text-on-surface tracking-tight">
+        <h1 className="font-display font-bold text-[20px] sm:text-[24px] text-on-surface tracking-tight">
           Cài đặt hệ thống
         </h1>
         <p className="text-[13px] text-on-surface-variant mt-0.5">

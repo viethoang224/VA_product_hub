@@ -154,7 +154,7 @@ function ProductDetailEditor({ product }: { product: Product }) {
                 note={product.verificationNote}
               />
             </div>
-            <h1 className="font-display font-bold text-[22px] text-on-surface leading-tight mt-0.5">
+            <h1 className="font-display font-bold text-[19px] sm:text-[22px] text-on-surface leading-tight mt-0.5">
               {product.name}
             </h1>
             <p className="text-[12px] text-on-surface-variant mt-0.5">
@@ -262,7 +262,7 @@ function ProductDetailEditor({ product }: { product: Product }) {
           {/* Left column: overview + readiness */}
           <div className="xl:col-span-5 space-y-5">
             <div className="bg-surface border border-outline-variant rounded-md overflow-hidden">
-              <div className="h-64 bg-surface-container">
+              <div className="h-52 sm:h-64 bg-surface-container">
                 <FallbackImage
                   src={product.image}
                   alt={product.name}
@@ -380,7 +380,7 @@ function ProductDetailEditor({ product }: { product: Product }) {
                       <div className="font-semibold text-[13px] text-on-surface">{item.label}</div>
                       <div className="text-[12px] text-on-surface-variant">{item.description}</div>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 w-full sm:w-auto">
                       <input
                         type="number"
                         value={item.amount}
@@ -390,9 +390,9 @@ function ProductDetailEditor({ product }: { product: Product }) {
                             prev.map((c) => (c.id === item.id ? { ...c, amount: val } : c))
                           );
                         }}
-                        className="w-40 h-9 px-3 text-right rounded-md border border-outline bg-surface font-mono text-[13px] tabular-nums focus:outline-none focus:border-primary"
+                        className="flex-1 sm:flex-none sm:w-40 h-9 px-3 text-right rounded-md border border-outline bg-surface font-mono text-[13px] tabular-nums focus:outline-none focus:border-primary"
                       />
-                      <span className="text-[12px] text-on-surface-variant font-mono">VND</span>
+                      <span className="text-[12px] text-on-surface-variant font-mono shrink-0">VND</span>
                     </div>
                   </div>
                 ))}

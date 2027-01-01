@@ -483,7 +483,7 @@ function MediaCaptureModalBody({
         stopStreams();
         onClose();
       }}
-      className="fixed inset-0 z-50 bg-sidebar/60 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-sidebar/60 flex items-center justify-center p-2 sm:p-4 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
     >
           <m.div
             initial={{ opacity: 0, y: 10, scale: 0.98 }}
@@ -491,15 +491,15 @@ function MediaCaptureModalBody({
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: 0.16 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl bg-surface rounded-lg border border-outline-variant shadow-xl overflow-hidden max-h-[92vh] flex flex-col"
+            className="w-full max-w-2xl bg-surface rounded-lg border border-outline-variant shadow-xl overflow-hidden max-h-[94dvh] flex flex-col"
           >
             {/* Header */}
-            <div className="px-5 py-4 border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-3">
-              <div>
-                <h2 className="font-display font-bold text-[17px] text-on-surface">
+            <div className="px-4 py-3 sm:px-5 sm:py-4 border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-2 sm:gap-3 shrink-0">
+              <div className="min-w-0">
+                <h2 className="font-display font-bold text-[15px] sm:text-[17px] text-on-surface truncate">
                   {draft ? 'Thông báo lưu vào phần mềm' : 'Ghi nhận Media trực tiếp'}
                 </h2>
-                <p className="text-[12px] text-on-surface-variant">
+                <p className="text-[11px] sm:text-[12px] text-on-surface-variant line-clamp-2">
                   {draft
                     ? 'Kiểm tra lại ảnh/video vừa ghi nhận, phân loại và lưu vào kho Media Management để chờ duyệt mẫu.'
                     : 'Chụp ảnh Camera, quay Video mẫu hoặc chụp màn hình nhanh lưu thẳng vào Media Management.'}
@@ -512,7 +512,7 @@ function MediaCaptureModalBody({
                   onClose();
                 }}
                 aria-label="Đóng"
-                className="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container"
+                className="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -536,15 +536,15 @@ function MediaCaptureModalBody({
               onChange={handleFallbackVideoFile}
             />
 
-            <div className="p-5 overflow-y-auto space-y-4">
+            <div className="p-3.5 sm:p-5 overflow-y-auto overscroll-contain space-y-4">
               {!draft ? (
                 <>
                   {/* Mode Selector Tabs */}
-                  <div className="grid grid-cols-3 gap-1.5 p-1 rounded-md bg-surface-container-low border border-outline-variant">
+                  <div className="grid grid-cols-3 gap-1 sm:gap-1.5 p-1 rounded-md bg-surface-container-low border border-outline-variant">
                     {[
-                      { id: 'camera_photo' as const, label: 'Chụp ảnh Camera', icon: Camera },
-                      { id: 'camera_video' as const, label: 'Quay Video mẫu', icon: Video },
-                      { id: 'screenshot' as const, label: 'Chụp màn hình nhanh', icon: MonitorSmartphone },
+                      { id: 'camera_photo' as const, label: 'Chụp ảnh Camera', shortLabel: 'Chụp ảnh', icon: Camera },
+                      { id: 'camera_video' as const, label: 'Quay Video mẫu', shortLabel: 'Quay Video', icon: Video },
+                      { id: 'screenshot' as const, label: 'Chụp màn hình nhanh', shortLabel: 'Màn hình', icon: MonitorSmartphone },
                     ].map((t) => {
                       const Icon = t.icon;
                       const active = mode === t.id;
@@ -557,14 +557,15 @@ function MediaCaptureModalBody({
                             setErrorMsg(null);
                             setMode(t.id);
                           }}
-                          className={`h-9 px-2.5 rounded flex items-center justify-center gap-1.5 text-[12px] font-semibold transition-colors ${
+                          className={`py-2 sm:py-0 sm:h-9 px-1.5 sm:px-2.5 rounded flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 text-[11px] sm:text-[12px] font-semibold transition-colors ${
                             active
                               ? 'bg-primary text-on-primary'
                               : 'text-on-surface-variant hover:text-on-surface hover:bg-surface'
                           }`}
                         >
                           <Icon className="w-4 h-4 shrink-0" />
-                          <span className="truncate">{t.label}</span>
+                          <span className="sm:hidden truncate max-w-full">{t.shortLabel}</span>
+                          <span className="hidden sm:inline truncate">{t.label}</span>
                         </button>
                       );
                     })}

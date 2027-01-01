@@ -78,7 +78,7 @@ export default function DataQualityPage() {
     <div className="space-y-5 page-enter">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="font-display font-bold text-[24px] text-on-surface tracking-tight">
+          <h1 className="font-display font-bold text-[20px] sm:text-[24px] text-on-surface tracking-tight">
             Chất lượng dữ liệu (Data Quality)
           </h1>
           <p className="text-[13px] text-on-surface-variant mt-0.5">
@@ -125,7 +125,7 @@ export default function DataQualityPage() {
 
       {tab === 'quality' ? (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
             <div className="bg-surface border border-outline-variant rounded-md p-4">
               <div className="text-[11px] font-semibold uppercase text-on-surface-variant">Điểm hoàn thiện TB</div>
               <div className="font-display font-bold text-[28px] text-primary mt-1 tabular-nums">{avgCompleteness}%</div>
@@ -201,7 +201,7 @@ export default function DataQualityPage() {
               </div>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-[13px]">
+              <table className="w-full min-w-[640px] text-left border-collapse text-[13px]">
                 <thead>
                   <tr className="bg-surface-container-low border-b border-outline-variant text-[11px] font-semibold uppercase text-on-surface-variant">
                     <th className="px-5 py-2.5">Sản phẩm</th>

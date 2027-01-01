@@ -82,7 +82,7 @@ export default function UsersPage() {
     <div className="space-y-5 page-enter">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="font-display font-bold text-[24px] text-on-surface tracking-tight">
+          <h1 className="font-display font-bold text-[20px] sm:text-[24px] text-on-surface tracking-tight">
             Quản lý người dùng &amp; phân quyền
           </h1>
           <p className="text-[13px] text-on-surface-variant mt-0.5">
@@ -153,7 +153,7 @@ export default function UsersPage() {
       {/* Table */}
       <div className="bg-surface border border-outline-variant rounded-md overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-[13px]">
+          <table className="w-full min-w-[680px] text-left border-collapse text-[13px]">
             <thead>
               <tr className="bg-surface-container-low border-b border-outline-variant text-[11px] font-semibold uppercase text-on-surface-variant">
                 <th className="px-5 py-3">Thành viên</th>
@@ -294,7 +294,7 @@ export default function UsersPage() {
                   <span className="text-[12px] font-semibold uppercase text-on-surface-variant">Email công việc *</span>
                   <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 w-full h-9 px-3 rounded border border-outline text-[13px]" />
                 </label>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <label className="block">
                     <span className="text-[12px] font-semibold uppercase text-on-surface-variant">Vai trò</span>
                     <select value={role} onChange={(e) => setRole(e.target.value as UserRole)} className="mt-1 w-full h-9 px-2.5 rounded border border-outline text-[13px]">
