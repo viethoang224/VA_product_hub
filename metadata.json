@@ -1,0 +1,6 @@
+{
+  "name": "VA Product Hub",
+  "description": "Nền tảng quản trị dữ liệu sản phẩm (PIM), thư viện Media & 3D Workspace, dự án BOQ và báo giá nội thất decor.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

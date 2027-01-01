@@ -1,0 +1,1 @@
+self.__REACT_LOADABLE_MANIFEST="{\"app/products/[id]/page.tsx -> @/components/ThreeLampViewer\":{\"id\":\"app/products/[id]/page.tsx -> @/components/ThreeLampViewer\",\"files\":[\"static/chunks/_app-pages-browser_components_ThreeLampViewer_tsx.js\"]}}"

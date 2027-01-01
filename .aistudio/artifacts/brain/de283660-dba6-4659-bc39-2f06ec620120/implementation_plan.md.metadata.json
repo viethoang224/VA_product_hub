@@ -1,0 +1,6 @@
+{
+  "summary":  "Kế hoạch tinh gọn tab Ảnh thực tế trong trang Xem chi tiết sản phẩm: loại bỏ hoàn toàn các trường biên bản đo đạc (kích thước đo thực tế, màu sắc hoàn thiện thực tế, xưởng/nhà cung cấp) và cột so sánh ảnh tham chiếu, thay bằng không gian chụp camera trực tiếp và tải lên nhiều góc ảnh thực tế với cơ chế tự động xác nhận trạng thái đã có ảnh.",
+  "updatedAt":  "2026-12-29T11:02:36.482880196Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}
